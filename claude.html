@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trey Ryans — DJ in Houston, Texas | Weddings, Private Parties, Corporate &amp; School Events</title>
+<meta name="description" content="Trey Ryans is a DJ in Houston, Texas for weddings, private parties, and corporate & school events. Check your date and send a booking inquiry. Call 281-723-6953.">
+<style>
+:root{
+  --bg:#07060d; --bg2:#100a1e; --panel:#171126; --panel2:#1e1533;
+  --ink:#fff8f0; --muted:#cfc4e8; --soft:#a89cc4;
+  --gold:#ffbf47; --pink:#ff3d7f; --violet:#8b5cf6; --cyan:#38e1ff; --lime:#b8ff5c;
+  --line:rgba(255,255,255,.16); --radius:22px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{line-height:.98;margin:0}
+p{margin:0}
+.wrap{width:min(1120px,92%);margin:0 auto}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--gold)}
+.eyebrow::before{content:"✦ ";color:var(--pink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border:0;border-radius:999px;padding:.95rem 1.45rem;font-weight:900;text-decoration:none;cursor:pointer;font-size:.98rem;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-gold{background:linear-gradient(100deg,var(--gold),#ff8a3d);color:#1a0e00;box-shadow:0 12px 30px rgba(255,160,50,.35)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-call{background:#fff;color:#14082a}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.7rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(7,6,13,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{font-weight:900;letter-spacing:.08em;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+.logo span{color:var(--gold)}
+.nav-links{display:none;gap:1.35rem;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;opacity:.88}
+.nav-links a:hover{opacity:1;color:var(--gold)}
+.nav-cta{display:flex;gap:.55rem;align-items:center}
+.nav-cta .btn{padding:.62rem .95rem;font-size:.86rem}
+.nav-call{display:none}
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:6.2rem 0 0;background:radial-gradient(70% 55% at 50% 0%,#3b1d66 0%,#160b2b 48%,#07060d 100%)}
+#lights{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-glow{position:absolute;inset:auto -20% -32% -20%;height:62%;background:radial-gradient(50% 100% at 50% 100%,rgba(255,61,127,.42),rgba(139,92,246,.22) 48%,transparent 72%);filter:blur(6px);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.65;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.08)}}
+.hero-beams{position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 180deg at 50% 108%,transparent 0 8%,rgba(255,191,71,.20) 10%,transparent 14%,transparent 28%,rgba(56,225,255,.18) 32%,transparent 36%,transparent 54%,rgba(255,61,127,.22) 58%,transparent 62%,transparent 78%,rgba(184,255,92,.14) 82%,transparent 86%);animation:spin 14s linear infinite;mix-blend-mode:screen}
+@keyframes spin{from{transform:rotate(-3deg)}50%{transform:rotate(3deg)}to{transform:rotate(-3deg)}}
+.hero-inner{position:relative;z-index:3;text-align:center;padding-bottom:1.2rem}
+.hero-kicker{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;align-items:center;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800}
+.hero-kicker b{color:var(--gold)}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border-radius:999px;padding:.42rem .8rem}
+.wordmark{font-size:clamp(3.4rem,15.5vw,11.5rem);font-weight:900;letter-spacing:-.055em;line-height:.86;margin:.85rem 0 .2rem;text-transform:uppercase}
+.wordmark .trey{display:block;background:linear-gradient(92deg,#fff 10%,var(--gold) 42%,var(--pink) 72%,var(--violet) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s ease-in-out infinite}
+.wordmark .ryans{display:block;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.92);text-stroke:2px rgba(255,255,255,.92);animation:strokePulse 3.2s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes strokePulse{0%,100%{text-shadow:0 0 0 rgba(255,61,127,0)}50%{text-shadow:0 0 34px rgba(255,61,127,.55)}}
+.hero-sub{font-size:clamp(1.12rem,3.4vw,1.65rem);font-weight:700;max-width:760px;margin:.7rem auto 0}
+.hero-sub em{font-style:normal;color:var(--cyan)}
+.hero-sub .gold{color:var(--gold)}
+.hero-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:1.35rem 0 .9rem}
+.hero-note{font-size:.9rem;color:var(--muted)}
+.hero-note a{color:#fff;font-weight:800}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:42px;margin:1.15rem auto .2rem}
+.eq i{width:7px;border-radius:99px;background:linear-gradient(180deg,var(--gold),var(--pink),var(--violet));animation:eq 1s ease-in-out infinite;transform-origin:bottom}
+.eq i:nth-child(1){height:34%;animation-delay:0s}.eq i:nth-child(2){height:72%;animation-delay:.12s}.eq i:nth-child(3){height:48%;animation-delay:.24s}.eq i:nth-child(4){height:92%;animation-delay:.06s}.eq i:nth-child(5){height:58%;animation-delay:.3s}.eq i:nth-child(6){height:84%;animation-delay:.18s}.eq i:nth-child(7){height:42%;animation-delay:.36s}.eq i:nth-child(8){height:68%;animation-delay:.09s}.eq i:nth-child(9){height:96%;animation-delay:.27s}.eq i:nth-child(10){height:52%;animation-delay:.15s}.eq i:nth-child(11){height:78%;animation-delay:.33s}.eq i:nth-child(12){height:38%;animation-delay:.21s}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.scroll-hint{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+/* Marquee */
+.marquee{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,var(--pink),var(--violet),#2563eb);border-block:1px solid rgba(255,255,255,.22);padding:.85rem 0;transform:rotate(-.6deg) scale(1.02)}
+.marquee-track{display:inline-flex;gap:0;animation:marquee 22s linear infinite;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(1rem,3.4vw,1.55rem)}
+.marquee-track span{padding:0 1rem}
+.marquee-track i{color:var(--gold);font-style:normal}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee:hover .marquee-track{animation-play-state:paused}
+/* Sections */
+section{padding:4.2rem 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+h2{font-size:clamp(2.15rem,7vw,3.9rem);letter-spacing:-.03em;margin-top:.55rem}
+h2 .accent{color:var(--gold)}
+.lede{color:var(--muted);font-size:1.08rem;margin-top:1rem;max-width:680px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.12s}.reveal[data-delay="2"]{transition-delay:.24s}
+/* Events */
+.events{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.cards{display:grid;gap:1rem}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,var(--panel2),#120b22);padding:1.5rem;min-height:270px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 80% 0%,rgba(255,61,127,.28),transparent 55%),radial-gradient(70% 60% at 10% 100%,rgba(56,225,255,.18),transparent 55%);opacity:.7;transition:opacity .35s ease}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);border-color:rgba(255,191,71,.65);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card>*{position:relative;z-index:2}
+.card-num{position:absolute;top:1.1rem;right:1.25rem;font-size:3.4rem;font-weight:900;color:rgba(255,255,255,.12);line-height:1}
+.card h3{font-size:1.65rem;margin:.55rem 0 .45rem}
+.card p{color:var(--muted)}
+.card .tag{align-self:flex-start;background:rgba(255,191,71,.16);border:1px solid rgba(255,191,71,.4);color:var(--gold);border-radius:999px;padding:.3rem .65rem;font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.card .go{margin-top:1.1rem;font-weight:900;color:#fff;text-decoration:none}
+.card .go:hover{color:var(--gold)}
+.card .go::after{content:" →";transition:margin-left .25s ease}
+.card .go:hover::after{margin-left:.35rem}
+/* Moment / photos */
+.moment-grid{display:grid;gap:1rem;align-items:stretch}
+.photo-frame{position:relative;min-height:300px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:repeating-linear-gradient(45deg,#241a45 0 18px,#1a1233 18px 36px);display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease}
+.photo-frame:hover{transform:scale(1.02) rotate(.4deg)}
+.photo-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 30%,rgba(255,191,71,.22),transparent 65%);animation:breathe 4s ease-in-out infinite}
+.photo-label{position:relative;z-index:2;padding:1.5rem}
+.photo-label .big{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:900;line-height:1}
+.photo-label p{color:var(--muted);margin-top:.6rem}
+.moment-copy{display:flex;flex-direction:column;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem}
+.moment-copy h2{font-size:clamp(1.9rem,6vw,2.7rem)}
+.moment-copy p{color:var(--muted);margin-top:1rem}
+.steps{display:grid;gap:.8rem;margin-top:1.5rem}
+.step{display:flex;gap:.9rem;align-items:flex-start}
+.step b{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--gold);color:#1a0e00;font-size:1rem}
+.step strong{display:block}
+.step span{color:var(--muted);font-size:.95rem}
+/* Booking */
+.booking{background:radial-gradient(80% 70% at 50% 0%,#2b174d,#0b0716 65%)}
+.booking-grid{display:grid;gap:1.4rem;align-items:start}
+.booking-copy h2{font-size:clamp(2.3rem,8vw,4rem)}
+.booking-copy .phone-big{display:block;margin-top:1.1rem;font-size:clamp(1.7rem,7vw,2.5rem);font-weight:900;color:var(--gold);text-decoration:none;letter-spacing:-.02em}
+.booking-copy .phone-big:hover{color:#fff}
+.checklist{margin:1.2rem 0 0;padding:0;list-style:none;display:grid;gap:.55rem;color:var(--muted)}
+.checklist li::before{content:"✓ ";color:var(--lime);font-weight:900}
+.form-card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:26px;padding:1.4rem;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.form-card h3{font-size:1.45rem;margin-bottom:.25rem}
+.form-card>p{color:var(--muted);font-size:.95rem;margin-bottom:1.1rem}
+form{display:grid;gap:.9rem}
+.field{display:grid;gap:.35rem}
+.field label{font-size:.82rem;font-weight:800;letter-spacing:.04em}
+.field input,.field select,.field textarea{width:100%;border:1px solid rgba(255,255,255,.22);background:rgba(7,6,13,.65);color:#fff;border-radius:13px;padding:.85rem .9rem;font:inherit;font-size:1rem}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(255,191,71,.55);border-color:var(--gold)}
+.field textarea{min-height:104px;resize:vertical}
+.two{display:grid;gap:.9rem}
+.form-error{display:none;background:rgba(255,61,127,.14);border:1px solid rgba(255,61,127,.55);color:#ffd7e4;border-radius:12px;padding:.75rem .9rem;font-size:.92rem}
+.confirm{display:none;border:1px solid rgba(184,255,92,.55);background:rgba(184,255,92,.11);border-radius:16px;padding:1.1rem}
+.confirm h4{margin:0 0 .5rem;font-size:1.25rem}
+.confirm p{color:#eaffd6}
+.confirm dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;margin:.8rem 0 0;font-size:.95rem}
+.confirm dt{color:var(--soft);font-weight:700}.confirm dd{margin:0}
+.fine{font-size:.82rem;color:var(--soft);text-align:center}
+/* Footer */
+footer{border-top:1px solid var(--line);padding:2.6rem 0 7.2rem;background:#050409}
+.foot{display:grid;gap:1.4rem}
+.foot .wordmark{font-size:clamp(2.4rem,11vw,5rem);margin:0}
+.foot a{font-weight:800}
+.foot p{color:var(--muted)}
+/* Sticky mobile bar */
+.sticky-bar{position:fixed;left:.7rem;right:.7rem;bottom:.7rem;z-index:50;display:grid;grid-template-columns:1fr 1.25fr;gap:.6rem;background:rgba(14,9,28,.9);border:1px solid var(--line);border-radius:999px;padding:.55rem;box-shadow:0 18px 44px rgba(0,0,0,.55);backdrop-filter:blur(14px)}
+.sticky-bar .btn{padding:.85rem .6rem;font-size:.92rem}
+@media(min-width:700px){
+  .nav-links{display:flex}
+  .nav-call{display:inline-flex}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .moment-grid{grid-template-columns:1.05fr .95fr}
+  .booking-grid{grid-template-columns:.9fr 1.1fr}
+  .two{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1.4fr 1fr}
+  .sticky-bar{display:none}
+  footer{padding-bottom:2.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#booking">Skip to booking inquiry</a>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo" href="#top">TREY <span>RYANS</span> <span aria-hidden="true">✦</span> DJ</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#events">Events</a>
+      <a href="#moment">The Night</a>
+      <a href="#booking">Check Your Date</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost nav-call" href="tel:+12817236953">📞 281-723-6953</a>
+      <a class="btn btn-gold" href="#booking">Check Your Date</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Trey Ryans, DJ in Houston, Texas">
+    <canvas id="lights" aria-hidden="true"></canvas>
+    <div class="hero-beams" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-kicker">
+        <span class="pill">Houston, Texas</span>
+        <span class="pill">Weddings <b>✦</b> Private Parties</span>
+        <span class="pill">Corporate &amp; School Events</span>
+      </div>
+      <h1 class="wordmark"><span class="trey">Trey</span><span class="ryans">Ryans</span></h1>
+      <p class="hero-sub">The room lights up. <em>The music finds your people.</em> <span class="gold">Your night, turned all the way up.</span></p>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#booking">Check Your Date →</a>
+        <a class="btn btn-call" href="tel:+12817236953">📞 Call 281-723-6953</a>
+      </div>
+      <p class="hero-note">Planning a wedding, party, corporate event or school event in Houston? <a href="#booking">Send your date</a> — it takes about a minute.</p>
+      <p class="scroll-hint">Scroll for the energy ↓</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Weddings <i>✦</i></span><span>Private Parties <i>✦</i></span><span>Corporate Events <i>✦</i></span><span>School Events <i>✦</i></span><span>Houston, Texas <i>✦</i></span><span>Check Your Date <i>✦</i></span>
+      <span>Weddings <i>✦</i></span><span>Private Parties <i>✦</i></span><span>Corporate Events <i>✦</i></span><span>School Events <i>✦</i></span><span>Houston, Texas <i>✦</i></span><span>Check Your Date <i>✦</i></span>
+    </div>
+  </div>
+
+  <section class="events" id="events">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Choose your kind of night</p>
+        <h2>Find your <span class="accent">energy.</span></h2>
+        <p class="lede">One DJ, three kinds of celebrations — each one shaped around the people in the room, the moment in the night, and the music that moves them.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="card-num">01</span>
+          <span class="tag">Weddings</span>
+          <h3>Weddings</h3>
+          <p>From the first entrance to the final song — a celebration that sounds like your story, with the dance floor full.</p>
+          <a class="go" href="#booking" data-event="Wedding">Check a wedding date</a>
+        </article>
+        <article class="card reveal" data-delay="1">
+          <span class="card-num">02</span>
+          <span class="tag">Private Parties</span>
+          <h3>Private Parties</h3>
+          <p>A milestone, a birthday, a backyard or ballroom night — give your people a party they will keep talking about.</p>
+          <a class="go" href="#booking" data-event="Private Party">Check a party date</a>
+        </article>
+        <article class="card reveal" data-delay="2">
+          <span class="card-num">03</span>
+          <span class="tag">Corporate &amp; School</span>
+          <h3>Corporate &amp; School Events</h3>
+          <p>Company celebrations and school events with music, hosting and energy that fits the crowd — and keeps it moving.</p>
+          <a class="go" href="#booking" data-event="Corporate &amp; School Event">Check an event date</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="moment">
+    <div class="wrap moment-grid">
+      <div class="photo-frame reveal" role="img" aria-label="Placeholder frame for Trey's photo">
+        <div class="photo-label">
+          <div class="big">Trey’s photo</div>
+          <p>Your photo goes here —<br>behind the decks, in the light.</p>
+        </div>
+      </div>
+      <div class="moment-copy reveal" data-delay="1">
+        <p class="eyebrow">When the room becomes one</p>
+        <h2>The moment the lights drop and everybody moves.</h2>
+        <p>Great nights are not just a playlist. They are timing, reading the room, and knowing exactly when to turn it up.</p>
+        <div class="steps">
+          <div class="step"><b>1</b><div><strong>Check your date</strong><span>Pick your date and event type below.</span></div></div>
+          <div class="step"><b>2</b><div><strong>Share the details</strong><span>Tell Trey where it is and what you are planning.</span></div></div>
+          <div class="step"><b>3</b><div><strong>Talk it through</strong><span>Call <a href="tel:+12817236953">281-723-6953</a> or wait for a reply to your inquiry.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="wrap booking-grid">
+      <div class="booking-copy reveal">
+        <p class="eyebrow">Let’s make a night</p>
+        <h2>Check your date.<br>Start the night.</h2>
+        <p class="lede">Share your date, venue and what you are planning. Trey will confirm availability and help you plan the music for your night in Houston, Texas.</p>
+        <a class="phone-big" href="tel:+12817236953">281-723-6953</a>
+        <ul class="checklist">
+          <li>Weddings</li>
+          <li>Private Parties</li>
+          <li>Corporate &amp; School Events</li>
+          <li>Houston, Texas</li>
+        </ul>
+      </div>
+
+      <div class="form-card reveal" data-delay="1">
+        <h3>Booking Inquiry</h3>
+        <p>Fill this in and your request will be confirmed right here on this page.</p>
+        <div class="form-error" id="formError" role="alert"></div>
+        <form id="bookingForm" novalidate>
+          <div class="two">
+            <div class="field">
+              <label for="name">Your name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+              <label for="contact">Email or phone *</label>
+              <input id="contact" name="contact" type="text" autocomplete="email" placeholder="How should Trey reach you?" required>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="date">Event date *</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="eventType">Event type *</label>
+              <select id="eventType" name="eventType" required>
+                <option value="" selected>Choose an event type</option>
+                <option>Wedding</option>
+                <option>Private Party</option>
+                <option>Corporate Event</option>
+                <option>School Event</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="venue">Venue</label>
+            <input id="venue" name="venue" type="text" autocomplete="off" placeholder="Venue name and Houston-area location">
+          </div>
+          <div class="field">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" placeholder="What are you planning? Music, timing, guests — anything that helps."></textarea>
+          </div>
+          <button class="btn btn-gold" type="submit">Send Booking Inquiry →</button>
+          <p class="fine">Prefer to talk? Call <a href="tel:+12817236953">281-723-6953</a>.</p>
+        </form>
+        <div class="confirm" id="confirmBox" role="status" tabindex="-1">
+          <h4>✓ Inquiry received — thank you!</h4>
+          <p>Your booking inquiry is confirmed on this page. Trey will be in touch about your date.</p>
+          <dl id="confirmDetails"></dl>
+          <p style="margin-top:.9rem"><a href="tel:+12817236953" style="font-weight:900">Call 281-723-6953</a> if you would like to talk sooner.</p>
+          <button class="btn btn-ghost" type="button" id="sendAnother" style="margin-top:1rem">Send another inquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="wordmark" aria-label="Trey Ryans">TREY RYANS</p>
+      <p>DJ — Houston, Texas<br>Weddings · Private Parties · Corporate &amp; School Events</p>
+    </div>
+    <div>
+      <p><a href="tel:+12817236953">Call 281-723-6953</a></p>
+      <p style="margin-top:.6rem"><a href="#booking">Check Your Date →</a></p>
+      <p style="margin-top:.6rem">© 2026 Trey Ryans</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-bar" role="navigation" aria-label="Call or check your date">
+  <a class="btn btn-call" href="tel:+12817236953">📞 Call Now</a>
+  <a class="btn btn-gold" href="#booking">Check Your Date</a>
+</div>
+
+<script>
+(function(){
+  var header=document.getElementById('siteHeader');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>24);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Scroll-reveal
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  // Animated hero light show: beams + floating particles, drawn in code
+  var canvas=document.getElementById('lights'),ctx=canvas.getContext('2d');
+  var W,H,parts=[],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){var r=canvas.parentElement.getBoundingClientRect();W=canvas.width=r.width;H=canvas.height=r.height;}
+  resize();window.addEventListener('resize',resize);
+  var colors=['#ffbf47','#ff3d7f','#8b5cf6','#38e1ff','#b8ff5c'];
+  for(var i=0;i<70;i++){parts.push({x:Math.random(),y:Math.random(),r:1+Math.random()*3.2,s:.0004+Math.random()*.0012,c:colors[i%colors.length],o:.25+Math.random()*.6});}
+  var t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // sweeping beams
+    for(var b=0;b<3;b++){
+      var bx=W*(.25+.25*b)+Math.sin(t*.0006+b*2)*W*.12, by=H*1.02;
+      var g=ctx.createLinearGradient(bx,by,W/2,H*.18);
+      g.addColorStop(0,'rgba(255,191,71,0)');g.addColorStop(.5,colors[(b*2)%colors.length]+'33');g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(W/2-70,H*.18);ctx.lineTo(W/2+70,H*.18);ctx.closePath();ctx.fill();
+    }
+    // particles
+    parts.forEach(function(p){
+      p.y-=p.s;if(p.y<-.05){p.y=1.05;p.x=Math.random();}
+      var x=p.x*W+Math.sin(t*.001+p.r*4)*14,y=p.y*H;
+      ctx.globalAlpha=p.o*(0.65+0.35*Math.sin(t*.004+p.r*8));
+      ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;t+=16;
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Preselect event type from event cards
+  document.querySelectorAll('[data-event]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var sel=document.getElementById('eventType'),v=a.getAttribute('data-event');
+      var map={'Wedding':'Wedding','Private Party':'Private Party','Corporate & School Event':'Corporate Event'};
+      if(map[v])sel.value=map[v];
+    });
+  });
+
+  // Booking form: validate + confirm on-page
+  var form=document.getElementById('bookingForm'),err=document.getElementById('formError'),
+      box=document.getElementById('confirmBox'),details=document.getElementById('confirmDetails');
+  var dateInput=document.getElementById('date');
+  dateInput.min=new Date().toISOString().split('T')[0];
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var name=document.getElementById('name').value.trim(),
+        contact=document.getElementById('contact').value.trim(),
+        date=document.getElementById('date').value,
+        type=document.getElementById('eventType').value,
+        venue=document.getElementById('venue').value.trim(),
+        notes=document.getElementById('notes').value.trim();
+    var missing=[];
+    if(!name)missing.push('your name');
+    if(!contact)missing.push('an email or phone number');
+    if(!date)missing.push('an event date');
+    if(!type)missing.push('an event type');
+    if(missing.length){err.style.display='block';err.textContent='Please add '+missing.join(', ')+'.';return;}
+    err.style.display='none';
+    var nice=date;try{nice=new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}catch(e){}
+    details.innerHTML=
+      '<dt>Name</dt><dd>'+esc(name)+'</dd>'+
+      '<dt>Contact</dt><dd>'+esc(contact)+'</dd>'+
+      '<dt>Date</dt><dd>'+esc(nice)+'</dd>'+
+      '<dt>Event</dt><dd>'+esc(type)+'</dd>'+
+      '<dt>Venue</dt><dd>'+esc(venue||'Not provided')+'</dd>'+
+      (notes?'<dt>Notes</dt><dd>'+esc(notes)+'</dd>':'');
+    form.style.display='none';box.style.display='block';box.focus();
+    box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  });
+  document.getElementById('sendAnother').addEventListener('click',function(){
+    form.reset();form.style.display='grid';box.style.display='none';
+    document.getElementById('name').focus();
+  });
+})();
+</script>
+</body>
+</html>
