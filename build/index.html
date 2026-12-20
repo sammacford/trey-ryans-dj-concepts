@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DJ Tre-Z | Sophisticated Styles And Sounds — Houston DJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #07060a;
+      --bg-elev: #0f0d15;
+      --surface: #15121f;
+      --gold: #d9b25f;
+      --gold-bright: #f2d58d;
+      --neon-red: #e6294b;
+      --neon-magenta: #ff2e88;
+      --neon-cyan: #22d3ee;
+      --text: #f7f4ee;
+      --muted: #b6b0c0;
+      --border: rgba(217, 178, 95, 0.24);
+      --white: #ffffff;
+      --ink: #121018;
+      --radius: 16px;
+      --max: 1200px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(230, 41, 75, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Animated Dancefloor Beams & Particles Background */
+    .stage-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .beam {
+      position: absolute;
+      top: -20%;
+      width: 42vw;
+      height: 140vh;
+      transform-origin: top center;
+      filter: blur(42px);
+      opacity: 0.28;
+      mix-blend-mode: screen;
+    }
+
+    .beam-1 {
+      left: 2%;
+      background: linear-gradient(180deg, rgba(230, 41, 75, 0.9), rgba(230, 41, 75, 0) 75%);
+      animation: sweepLeft 11s ease-in-out infinite alternate;
+    }
+
+    .beam-2 {
+      left: 32%;
+      background: linear-gradient(180deg, rgba(217, 178, 95, 0.75), rgba(217, 178, 95, 0) 72%);
+      animation: sweepCenter 14s ease-in-out infinite alternate;
+    }
+
+    .beam-3 {
+      right: 2%;
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.75), rgba(34, 211, 238, 0) 75%);
+      animation: sweepRight 12.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sweepLeft {
+      0% { transform: rotate(-28deg) translateX(-4%); }
+      100% { transform: rotate(22deg) translateX(8%); }
+    }
+
+    @keyframes sweepCenter {
+      0% { transform: rotate(16deg) scaleX(0.9); }
+      100% { transform: rotate(-18deg) scaleX(1.2); }
+    }
+
+    @keyframes sweepRight {
+      0% { transform: rotate(28deg) translateX(4%); }
+      100% { transform: rotate(-22deg) translateX(-8%); }
+    }
+
+    .dancefloor-grid {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: -40px;
+      height: 45vh;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(217, 178, 95, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(230, 41, 75, 0.09) 1px, transparent 1px);
+      background-size: 56px 56px;
+      transform: perspective(520px) rotateX(68deg);
+      transform-origin: bottom center;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 85%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 85%);
+      animation: gridPulse 7s linear infinite;
+    }
+
+    @keyframes gridPulse {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 56px; }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Layout shell above FX */
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 6, 10, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 18px rgba(217, 178, 95, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-top: 0.25rem;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .call-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 0.95rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #161108;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      box-shadow: 0 0 22px rgba(217, 178, 95, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .call-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(217, 178, 95, 0.55);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(21, 18, 31, 0.78);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 1.15rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-red);
+      box-shadow: 0 0 12px var(--neon-red);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(3.1rem, 11vw, 5.8rem);
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(120deg, #ffffff 0%, var(--gold-bright) 48%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 3.8vw, 1.95rem);
+      color: var(--gold-bright);
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.45rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-red), var(--neon-magenta));
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(230, 41, 75, 0.38);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(230, 41, 75, 0.55);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--gold);
+      background: rgba(21, 18, 31, 0.72);
+      color: var(--gold-bright);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+    }
+
+    /* Three Photo Frames from the Winning Cover */
+    .hero-frames {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .frame {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+
+    .frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 6, 10, 0.58), transparent 45%);
+      pointer-events: none;
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.6s ease;
+    }
+
+    .frame:hover img {
+      transform: scale(1.05);
+    }
+
+    .frame-main {
+      grid-row: 1 / span 2;
+      aspect-ratio: 3 / 4;
+      animation: floatMain 6.5s ease-in-out infinite;
+      border-color: rgba(217, 178, 95, 0.5);
+    }
+
+    .frame-side {
+      aspect-ratio: 4 / 3;
+    }
+
+    .frame-side-1 {
+      animation: floatSide 7.5s ease-in-out infinite reverse;
+    }
+
+    .frame-side-2 {
+      animation: floatSide 8.2s ease-in-out infinite;
+    }
+
+    @keyframes floatMain {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes floatSide {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* Two Marquees */
+    .marquee-wrap {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 13, 21, 0.86);
+      padding: 0.78rem 0;
+      margin: 0.6rem 0;
+    }
+
+    .marquee-wrap.neon-strip {
+      background: linear-gradient(90deg, rgba(230, 41, 75, 0.22), rgba(217, 178, 95, 0.16), rgba(34, 211, 238, 0.22));
+      border-color: rgba(230, 41, 75, 0.35);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 2.5rem;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      animation: marqueeLeft 24s linear infinite;
+    }
+
+    .marquee-track.reverse {
+      color: var(--text);
+      animation: marqueeRight 28s linear infinite;
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Sections */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(21, 18, 31, 0.9), rgba(10, 8, 15, 0.92));
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    .about-logo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      border-radius: 18px;
+      background: rgba(7, 6, 10, 0.7);
+      border: 1px solid rgba(217, 178, 95, 0.35);
+    }
+
+    .about-logo-card img {
+      width: min(230px, 70%);
+      border-radius: 14px;
+      box-shadow: 0 0 34px rgba(217, 178, 95, 0.25);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.4rem;
+    }
+
+    .fact {
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 0.2rem;
+    }
+
+    .fact-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      position: relative;
+      padding: 1.85rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, rgba(24, 20, 35, 0.92), rgba(12, 10, 18, 0.94));
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 18px 40px rgba(230, 41, 75, 0.16);
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.85rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.55rem;
+      color: var(--text);
+    }
+
+    .service-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(217, 178, 95, 0.22);
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 4, 8, 0.92);
+      padding: 1.25rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-height: 86vh;
+      max-width: 92vw;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(15, 13, 21, 0.9);
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Booking Section — White Form Card */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .booking-info p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      max-width: 460px;
+    }
+
+    .booking-call-box {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: 16px;
+      border: 1px solid var(--gold);
+      background: rgba(21, 18, 31, 0.85);
+    }
+
+    .booking-call-box span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .booking-call-box a {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .booking-card {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 1.75rem;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(217, 178, 95, 0.45);
+    }
+
+    .booking-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.95rem;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .booking-card .form-sub {
+      font-size: 0.86rem;
+      color: #544e61;
+      margin-bottom: 1.35rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #363042;
+      margin-bottom: 0.35rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid #d7d2df;
+      background: #faf9fc;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--neon-red);
+      box-shadow: 0 0 0 3px rgba(230, 41, 75, 0.14);
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      padding: 0.95rem 1.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--neon-red), var(--neon-magenta));
+      color: #fff;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(230, 41, 75, 0.32);
+    }
+
+    .call-btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid #1e1928;
+      color: #1e1928;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .form-confirm {
+      display: none;
+      margin-top: 1.1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-confirm.show {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(7, 6, 10, 0.92);
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .footer-line {
+      font-size: 0.9rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-line strong {
+      color: var(--gold-bright);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (min-width: 720px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.1rem;
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+
+      .form-actions {
+        flex-direction: row;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 4.25rem 0 3.5rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 0.4fr 0.6fr;
+        padding: 2.6rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .booking-grid {
+        grid-template-columns: 0.88fr 1.12fr;
+        gap: 3rem;
+      }
+
+      .booking-card {
+        padding: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Dancefloor Beams & Particles -->
+  <div class="stage-fx" aria-hidden="true">
+    <div class="beam beam-1"></div>
+    <div class="beam beam-2"></div>
+    <div class="beam beam-3"></div>
+  </div>
+  <div class="dancefloor-grid" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="DJ Tre-Z Home">
+        <img src="photos/logo.jpg" alt="DJ Tre-Z — Sophisticated Styles And Sounds logo" class="brand-logo" />
+        <span>
+          <span class="brand-wordmark">DJ Tre-Z</span>
+          <span class="brand-sub">Sophisticated Styles And Sounds</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#booking">Book</a>
+      </nav>
+
+      <a href="tel:2817236953" class="call-pill">Call 281-723-6953</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            Houston DJ &bull; SSS
+          </div>
+          <h1>DJ Tre-Z</h1>
+          <p class="hero-tagline">Sophisticated Styles And Sounds</p>
+          <p class="hero-copy">
+            Trey Ryans brings live DJ energy to Houston weddings, private parties, and corporate &amp; school events.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn-primary">Book Your Date</a>
+            <a href="tel:2817236953" class="btn-secondary">Call 281-723-6953</a>
+          </div>
+        </div>
+
+        <div class="hero-frames">
+          <div class="frame frame-main">
+            <img src="photos/photo-1.jpg" alt="DJ Tre-Z at his booth with headphones and laptop" />
+          </div>
+          <div class="frame frame-side frame-side-1">
+            <img src="photos/photo-2.jpg" alt="DJ Tre-Z working a live indoor event with speakers and lights" />
+          </div>
+          <div class="frame frame-side frame-side-2">
+            <img src="photos/photo-3.jpg" alt="DJ Tre-Z DJing outdoors under a canopy with Serato rig" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee 1 -->
+    <div class="marquee-wrap neon-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>DJ Tre-Z</span><span>&bull;</span>
+        <span>Sophisticated Styles And Sounds</span><span>&bull;</span>
+        <span>Houston DJ</span><span>&bull;</span>
+        <span>Weddings</span><span>&bull;</span>
+        <span>Private Parties</span><span>&bull;</span>
+        <span>Corporate &amp; School Events</span><span>&bull;</span>
+        <span>DJ Tre-Z</span><span>&bull;</span>
+        <span>Sophisticated Styles And Sounds</span><span>&bull;</span>
+        <span>Houston DJ</span><span>&bull;</span>
+        <span>Weddings</span><span>&bull;</span>
+        <span>Private Parties</span><span>&bull;</span>
+        <span>Corporate &amp; School Events</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <!-- Marquee 2 -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track reverse">
+        <span>Call 281-723-6953</span><span>&diams;</span>
+        <span>Trey Ryans</span><span>&diams;</span>
+        <span>SSS</span><span>&diams;</span>
+        <span>Houston, Texas</span><span>&diams;</span>
+        <span>Book Now</span><span>&diams;</span>
+        <span>Call 281-723-6953</span><span>&diams;</span>
+        <span>Trey Ryans</span><span>&diams;</span>
+        <span>SSS</span><span>&diams;</span>
+        <span>Houston, Texas</span><span>&diams;</span>
+        <span>Book Now</span><span>&diams;</span>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">About</p>
+          <h2 class="section-title">DJ Tre-Z &mdash; Houston DJ</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-logo-card">
+            <img src="photos/logo.jpg" alt="Gold hexagon SSS Sophisticated Styles And Sounds DJ Tre-Z logo" />
+          </div>
+
+          <div class="about-text">
+            <p>
+              DJ Tre-Z (Trey Ryans) is a Houston DJ performing under <strong>Sophisticated Styles And Sounds</strong> (SSS).
+            </p>
+            <p>
+              He provides live DJ services for weddings, private parties, and corporate &amp; school events across Houston.
+            </p>
+
+            <div class="about-facts">
+              <div class="fact">
+                <span class="fact-label">Stage Brand</span>
+                <span class="fact-value">DJ Tre-Z</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">DJ</span>
+                <span class="fact-value">Trey Ryans</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">City</span>
+                <span class="fact-value">Houston</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">Phone</span>
+                <span class="fact-value"><a href="tel:2817236953">281-723-6953</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Services</p>
+          <h2 class="section-title">Events We Spin</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-num">01</div>
+            <h3>Weddings</h3>
+            <p>Live DJ entertainment for wedding receptions and celebrations in Houston.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-num">02</div>
+            <h3>Private Parties</h3>
+            <p>Music and booth energy tailored for indoor and outdoor private gatherings.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-num">03</div>
+            <h3>Corporate &amp; School Events</h3>
+            <p>Professional DJ setups with speaker and lighting rigs for corporate and school functions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Gallery</p>
+          <h2 class="section-title">On the Decks</h2>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item"><img src="photos/photo-1.jpg" alt="DJ Tre-Z at his booth" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-2.jpg" alt="DJ Tre-Z live indoor event" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-3.jpg" alt="DJ Tre-Z outdoors under a canopy" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-4.jpg" alt="DJ Tre-Z brand art at the decks" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-5.jpg" alt="DJ Tre-Z event photo 5" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-6.jpg" alt="DJ Tre-Z event photo 6" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-7.jpg" alt="DJ Tre-Z event photo 7" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-8.jpg" alt="DJ Tre-Z event photo 8" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-9.jpg" alt="DJ Tre-Z event photo 9" loading="lazy" /></div>
+          <div class="gallery-item"><img src="photos/photo-10.jpg" alt="DJ Tre-Z event photo 10" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="section reveal">
+      <div class="container booking-grid">
+        <div class="booking-info">
+          <p class="section-kicker">Booking</p>
+          <h2 class="section-title">Lock In DJ Tre-Z</h2>
+          <p>
+            Send your event details using the form, or call directly to check availability with Trey Ryans.
+          </p>
+          <div class="booking-call-box">
+            <span>Direct Line</span>
+            <a href="tel:2817236953">281-723-6953</a>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <h3>Request a Booking</h3>
+          <p class="form-sub">DJ Tre-Z &middot; Sophisticated Styles And Sounds</p>
+
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your full name" required />
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="(281) 555-0199" required />
+              </div>
+
+              <div class="field">
+                <label for="eventDate">Event Date</label>
+                <input id="eventDate" name="eventDate" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="eventType">Event Type</label>
+                <select id="eventType" name="eventType" required>
+                  <option value="">Select event type</option>
+                  <option value="Wedding">Wedding</option>
+                  <option value="Private Party">Private Party</option>
+                  <option value="Corporate Event">Corporate Event</option>
+                  <option value="School Event">School Event</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell us about your event location, time, and vibe..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn">Send Booking Request</button>
+              <a href="tel:2817236953" class="call-btn-light">Call 281-723-6953</a>
+            </div>
+
+            <div id="formConfirm" class="form-confirm" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-line">
+        <strong>DJ Tre-Z</strong> &middot; Sophisticated Styles And Sounds &middot; Houston &middot;
+        <a href="tel:2817236953">281-723-6953</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
+    <img id="lightboxImg" src="" alt="Expanded event photo" />
+  </div>
+
+  <script>
+    // Floating neon dancefloor particles
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    const colors = ['#d9b25f', '#f2d58d', '#e6294b', '#ff2e88', '#22d3ee'];
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createParticles() {
+      const count = window.innerWidth < 720 ? 34 : 62;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -(Math.random() * 0.7 + 0.2),
+        a: Math.random() * 0.65 + 0.2,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      }));
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.c;
+        ctx.globalAlpha = p.a;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateParticles);
+    }
+
+    resizeCanvas();
+    createParticles();
+    animateParticles();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Hide any gallery image that is missing on disk
+    document.querySelectorAll('#galleryGrid img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const card = img.closest('.gallery-item');
+        if (card) card.style.display = 'none';
+      });
+    });
+
+    // Simple lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('#galleryGrid img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // On-page booking form confirmation (no backend yet)
+    const form = document.getElementById('bookingForm');
+    const confirmBox = document.getElementById('formConfirm');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const name = document.getElementById('name').value.trim();
+      const eventType = document.getElementById('eventType').value;
+      const eventDate = document.getElementById('eventDate').value;
+
+      confirmBox.textContent =
+        `Thank you, ${name}. Your ${eventType} request for ${eventDate} is noted on this page. To lock it in now, please call DJ Tre-Z at 281-723-6953.`;
+      confirmBox.classList.add('show');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
