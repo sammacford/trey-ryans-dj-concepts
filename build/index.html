@@ -154,7 +154,7 @@
       color: #2B2620;
     }
 
-    /* 1. HEADER: Transparent over hero; solid #0D0B0C once scrolled; mobile 64px, 18px pad, 40px emblem, 21px ivory serif, no tagline/pill on mobile */
+    /* HEADER: Transparent over hero; solid #0D0B0C once scrolled; mobile 64px, 18px pad, 40px emblem, 21px ivory serif, no tagline/pill on mobile */
     .site-header {
       position: fixed;
       top: 0;
@@ -410,7 +410,7 @@
       color: var(--gold);
     }
 
-    /* 2. HERO: Exact black-suit photo, full head/headphones framed, lower 45% dark gradient, 18s scale 1.08 zoom */
+    /* HERO: Exact black-suit photo, full head/headphones framed, lower 45% dark gradient, 18s scale 1.08 zoom */
     .hero-section {
       position: relative;
       min-height: 100svh;
@@ -449,7 +449,7 @@
       }
     }
 
-    /* Fix 1: Short-height phones — keep headphones fully visible, no brand lettering over them */
+    /* Short-height phones — keep headphones fully visible, no brand lettering over them */
     @media (max-height: 699px) {
       .hero-section {
         padding: 96px 20px 28px;
@@ -517,7 +517,7 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
-    /* Fix 2: Hero line in brand serif — 22px phones, 28px at 768px+, line-height 1.3, cream, not italic */
+    /* Hero line in brand serif — 22px phones, 28px at 768px+, line-height 1.3, cream, not italic */
     .hero-statement {
       font-family: var(--font-serif);
       font-size: 22px;
@@ -528,6 +528,7 @@
       max-width: 18em;
       margin: 14px auto 22px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      text-wrap: balance;
     }
 
     @media (min-width: 768px) {
@@ -569,7 +570,7 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
     }
 
-    /* 4. ABOUT: 4:3 landscape image on mobile, object-position 78% 50%, 8px radius, no heavy shadow or repeated emblem */
+    /* ABOUT: 4:3 landscape image on mobile, object-position 78% 50%, 8px radius, no heavy shadow or repeated emblem */
     .about-section {
       background-color: var(--cream);
       color: var(--ink-black);
@@ -637,7 +638,7 @@
       max-width: 540px;
     }
 
-    /* 3 & 5. SERVICES: Continuous near-black background, full-width 3:2 photos, 30px ivory serif headings, 16px body, gold links, 48px spacing & subtle gold dividers */
+    /* SERVICES: Continuous near-black background, full-width 3:2 photos, 30px ivory serif headings, 16px body, gold links, 48px spacing & subtle gold dividers */
     .services-section {
       background-color: var(--bg-black-alt);
       color: var(--cream);
@@ -708,7 +709,7 @@
       text-decoration: underline;
     }
 
-    /* Fix 6: SIGNATURE MOMENT full-bleed between Corporate & School Events and Gallery */
+    /* SIGNATURE MOMENT full-bleed between Corporate & School Events and Gallery */
     .signature-moment {
       position: relative;
       width: 100%;
@@ -770,7 +771,7 @@
       }
     }
 
-    /* 7. GALLERY: Outdoor + Indoor setup first row (4:5, 12px gap), artwork centered second row, 8px radius */
+    /* GALLERY: Outdoor + Indoor setup first row (4:5, 12px gap), artwork centered second row, 8px radius */
     .gallery-section {
       background-color: var(--cream);
       color: var(--ink-black);
@@ -933,7 +934,7 @@
       cursor: pointer;
     }
 
-    /* 8. BOOKING: Heading "Check Your Date", SMS pre-fill with human-readable date and sms:+12817236953?&body= */
+    /* BOOKING: Heading "Check Your Date", SMS pre-fill with human-readable date and sms:+12817236953?&body= */
     .booking-section {
       background-color: var(--bg-black-alt);
       color: var(--cream);
@@ -1084,13 +1085,6 @@
       background-color: var(--gold-hover);
     }
 
-    .form-sms-hint {
-      font-size: 12px;
-      color: #4A443C;
-      text-align: center;
-      margin-top: 10px;
-    }
-
     .booking-prefer-line {
       text-align: center;
       margin-top: 20px;
@@ -1103,7 +1097,7 @@
       text-decoration: underline;
     }
 
-    /* 9. FOOTER: Trim vertical space, centered CHECK YOUR DATE button 320px max-width, 54px exact height, 8px radius, 20px above phone, email under phone */
+    /* FOOTER: Trim vertical space, centered CHECK YOUR DATE button 320px max-width, 54px exact height, 8px radius, 20px above phone, email under phone */
     .site-footer {
       background-color: var(--bg-black-alt);
       color: var(--cream);
@@ -1299,6 +1293,20 @@
       white-space: nowrap;
       border-left: 1px solid rgba(201, 162, 39, 0.35);
     }
+
+    /* FINAL GALLERY CORRECTION — mobile gallery grid fix, added at the end of the stylesheet */
+    @media (max-width: 767px) {
+      #gallery .gallery-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; width: 100%; }
+      #gallery .gallery-first-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; gap: 12px; width: 100%; min-width: 0; align-items: start; }
+      #gallery .gallery-first-row .gallery-item { width: 100%; min-width: 0; }
+      #gallery .gallery-first-row .gallery-trigger { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; }
+      #gallery .gallery-first-row .gallery-trigger img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #gallery .gallery-artwork-row { grid-column: 1 / -1; display: flex; justify-content: center; width: 100%; }
+      #gallery .gallery-item--artwork { width: 100%; max-width: 350px; margin-inline: auto; }
+      #gallery .gallery-trigger--artwork { width: 100%; height: auto; aspect-ratio: 1290 / 1135; background: #0D0B0C; padding: 0; border-radius: 8px; overflow: hidden; }
+      #gallery .gallery-trigger--artwork img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #gallery .gallery-caption { font-size: 14px; line-height: 1.4; text-align: center; margin-top: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -1400,7 +1408,7 @@
         <article class="service-row">
           <!-- CROWD IMAGE SLOT: photos/crowd-party.jpg — generated atmosphere image, to be placed here -->
           <div class="service-photo-box">
-            <img src="photos/crowd-party.jpg" alt="Indoor private party atmosphere with guests dancing under warm lights" class="photo-grade" />
+            <img src="photos/crowd-multicultural.jpg" alt="Guests dancing at a private party" class="photo-grade" />
           </div>
           <h3 class="service-name">Private Parties</h3>
           <p class="service-desc">Birthdays, anniversaries and celebrations with the people who matter most. Tell Trey what you want to hear and what gets your guests dancing.</p>
@@ -1426,7 +1434,7 @@
     </div>
   </section>
 
-  <!-- 6. SIGNATURE MOMENT -->
+  <!-- SIGNATURE MOMENT -->
   <section class="signature-moment" aria-label="Evening atmosphere">
     <img src="photos/crowd-outdoor.jpg" alt="Dancer in a gold dress under string lights at an outdoor evening celebration" class="photo-grade" />
     <div class="signature-moment-scrim" aria-hidden="true"></div>
@@ -1436,7 +1444,7 @@
     </div>
   </section>
 
-  <!-- 7. GALLERY -->
+  <!-- GALLERY -->
   <section class="section-block gallery-section" id="gallery">
     <div class="section-inner">
       <div class="section-head">
@@ -1449,17 +1457,17 @@
       <div class="gallery-grid">
         <div class="gallery-first-row">
           <div class="gallery-item">
-            <button type="button" class="gallery-trigger" data-src="photos/photo-3.jpg" data-caption="Outdoor Setup — Any Venue">
-              <img src="photos/photo-3.jpg" alt="Outdoor Setup — Any Venue" class="photo-grade" />
+            <button type="button" class="gallery-trigger" data-src="photos/photo-3.jpg" data-caption="Outdoor DJ Setup">
+              <img src="photos/photo-3.jpg" alt="Outdoor DJ Setup" class="photo-grade" />
             </button>
-            <p class="gallery-caption">Outdoor Setup — Any Venue</p>
+            <p class="gallery-caption">Outdoor DJ Setup</p>
           </div>
 
           <div class="gallery-item">
-            <button type="button" class="gallery-trigger" data-src="photos/photo-10.jpg" data-caption="Indoor Setup — Full Sound">
-              <img src="photos/photo-10.jpg" alt="Indoor Setup — Full Sound" class="photo-grade" />
+            <button type="button" class="gallery-trigger" data-src="photos/photo-10.jpg" data-caption="Indoor DJ Setup">
+              <img src="photos/photo-10.jpg" alt="Indoor DJ Setup" class="photo-grade" />
             </button>
-            <p class="gallery-caption">Indoor Setup — Full Sound</p>
+            <p class="gallery-caption">Indoor DJ Setup</p>
           </div>
         </div>
 
@@ -1492,7 +1500,7 @@
     </div>
   </div>
 
-  <!-- 8. BOOKING -->
+  <!-- BOOKING -->
   <section class="section-block booking-section" id="booking">
     <div class="section-inner booking-container">
       <div class="section-head">
@@ -1556,15 +1564,13 @@
 
           <button type="submit" class="submit-booking-btn">TEXT MY REQUEST TO TREY</button>
         </form>
-
-        <p class="form-sms-hint">Your text app opens with your details filled in — just press send.</p>
       </div>
 
       <p class="booking-prefer-line">Prefer to talk? <a href="tel:+12817236953">Call Trey</a> · <a href="sms:+12817236953">Text Trey</a></p>
     </div>
   </section>
 
-  <!-- 9. FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer" id="footer">
     <div class="footer-inner">
       <div class="footer-logo">
