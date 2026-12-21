@@ -1385,7 +1385,7 @@
       <p class="hero-statement">Your night, sounding exactly the way you pictured it.</p>
       <a href="#booking" class="hero-cta-btn">CHECK YOUR DATE</a>
       <button type="button" class="vibe-pill" id="vibeToggle" aria-pressed="false">▶ Play the vibe</button>
-      <audio id="vibeAudio" src="audio/tre-vibe.mp3" loop preload="none"></audio>
+      <audio id="vibeAudio" src="audio/tre-vibe.mp3" loop preload="auto"></audio>
       <p class="hero-booking-note">Now booking 2027 dates in Houston.</p>
     </div>
   </section>
@@ -1822,22 +1822,52 @@
         window.location.href = 'sms:+12817236953?&body=' + smsBody;
       });
 
-      // Music player: tap-to-play only (no autoplay); volume set on play
+      // Music player (Sam's direction, Dec 21, 2026): the song comes on by
+      // itself. Browsers block sound before the visitor has touched the page,
+      // so the player tries autoplay on load and, where that is blocked,
+      // starts on the visitor's first tap, click, scroll or key press. The
+      // pill always shows the state: Pause while playing, Play the vibe while
+      // stopped. Once a visitor pauses, autoplay never restarts it.
       const vibeAudio = document.getElementById('vibeAudio');
       const vibeToggle = document.getElementById('vibeToggle');
       if (vibeAudio && vibeToggle) {
+        let vibeStoppedByUser = false;
+        function vibeShowPlaying() {
+          vibeToggle.textContent = '❚❚ Pause';
+          vibeToggle.setAttribute('aria-pressed', 'true');
+        }
+        function vibeShowStopped() {
+          vibeToggle.textContent = '▶ Play the vibe';
+          vibeToggle.setAttribute('aria-pressed', 'false');
+        }
+        function vibeStart() {
+          if (vibeStoppedByUser || !vibeAudio.paused) return;
+          vibeAudio.volume = 0.35;
+          const attempt = vibeAudio.play();
+          if (attempt && attempt.then) {
+            attempt.then(vibeShowPlaying).catch(function () { /* still blocked; next touch retries */ });
+          } else {
+            vibeShowPlaying();
+          }
+        }
+        function vibeArmAutoplay() {
+          ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown'].forEach(function (evt) {
+            window.addEventListener(evt, vibeStart, { passive: true });
+          });
+        }
         vibeToggle.addEventListener('click', function () {
           if (vibeAudio.paused) {
-            vibeAudio.volume = 0.35;
-            vibeAudio.play();
-            vibeToggle.textContent = '❚❚ Pause';
-            vibeToggle.setAttribute('aria-pressed', 'true');
+            vibeStoppedByUser = false;
+            vibeStart();
           } else {
+            vibeStoppedByUser = true;
             vibeAudio.pause();
-            vibeToggle.textContent = '▶ Play the vibe';
-            vibeToggle.setAttribute('aria-pressed', 'false');
+            vibeShowStopped();
           }
         });
+        vibeAudio.addEventListener('pause', function () { if (vibeStoppedByUser) vibeShowStopped(); });
+        vibeArmAutoplay();
+        vibeStart();
       }
     })();
   </script>
