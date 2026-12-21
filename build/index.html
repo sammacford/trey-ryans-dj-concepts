@@ -449,6 +449,19 @@
       }
     }
 
+    /* Fix 1: Short-height phones — keep headphones fully visible, no brand lettering over them */
+    @media (max-height: 699px) {
+      .hero-section {
+        padding: 96px 20px 28px;
+      }
+      .hero-bg-photo {
+        object-position: center 6%;
+      }
+      .hero-content {
+        margin-top: 180px;
+      }
+    }
+
     .hero-scrim {
       position: absolute;
       inset: 0;
@@ -504,13 +517,23 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
+    /* Fix 2: Hero line in brand serif — 22px phones, 28px at 768px+, line-height 1.3, cream, not italic */
     .hero-statement {
-      font-size: 15px;
-      line-height: 1.5;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      font-style: normal;
+      line-height: 1.3;
       color: var(--cream);
-      max-width: 520px;
-      margin-bottom: 20px;
+      max-width: 18em;
+      margin: 14px auto 22px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    @media (min-width: 768px) {
+      .hero-statement {
+        font-size: 28px;
+      }
     }
 
     .hero-cta-btn {
@@ -614,7 +637,7 @@
       max-width: 540px;
     }
 
-    /* 5. SERVICES: Continuous near-black background, large photo, 28px ivory serif heading, description, gold CHECK YOUR DATE -> link, 48px spacing & subtle gold dividers */
+    /* 3 & 5. SERVICES: Continuous near-black background, full-width 3:2 photos, 30px ivory serif headings, 16px body, gold links, 48px spacing & subtle gold dividers */
     .services-section {
       background-color: var(--bg-black-alt);
       color: var(--cream);
@@ -628,8 +651,9 @@
     .service-row {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin: 0 20px;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
     }
 
     .service-row + .service-row {
@@ -640,7 +664,7 @@
 
     .service-photo-box {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 3 / 2;
       border-radius: 8px;
       overflow: hidden;
       background-color: #161318;
@@ -648,16 +672,23 @@
 
     .service-name {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 600;
       line-height: 1.2;
       color: var(--cream);
+      margin-bottom: 12px;
     }
 
     .service-desc {
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.6;
       color: var(--soft-grey);
+    }
+
+    .service-check-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
     }
 
     .service-check-link {
@@ -677,7 +708,69 @@
       text-decoration: underline;
     }
 
-    /* 6. GALLERY: 6 images, 2 columns on mobile, 12px gap, 8px radius; cartoon artwork object-fit contain on black */
+    /* Fix 6: SIGNATURE MOMENT full-bleed between Corporate & School Events and Gallery */
+    .signature-moment {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      overflow: hidden;
+      background-color: var(--bg-black-alt);
+    }
+
+    @media (min-width: 768px) {
+      .signature-moment {
+        height: 520px;
+      }
+    }
+
+    .signature-moment img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .signature-moment-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 11, 12, 0) 0%, rgba(13, 11, 12, 0) 45%, rgba(13, 11, 12, 0.82) 74%, rgba(13, 11, 12, 0.95) 100%);
+      pointer-events: none;
+    }
+
+    .signature-moment-copy {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 24px;
+    }
+
+    .signature-moment-line-1 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--cream);
+    }
+
+    .signature-moment-line-2 {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--gold);
+    }
+
+    @media (min-width: 430px) {
+      .signature-moment-line-1,
+      .signature-moment-line-2 {
+        font-size: 42px;
+      }
+    }
+
+    /* 7. GALLERY: Outdoor + Indoor setup first row (4:5, 12px gap), artwork centered second row, 8px radius */
     .gallery-section {
       background-color: var(--cream);
       color: var(--ink-black);
@@ -697,6 +790,17 @@
       }
     }
 
+    .gallery-first-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-artwork-row {
+      display: flex;
+      justify-content: center;
+    }
+
     .gallery-item {
       display: flex;
       flex-direction: column;
@@ -704,9 +808,15 @@
       text-align: left;
     }
 
+    .gallery-item--artwork {
+      width: 100%;
+      max-width: 350px;
+    }
+
     .gallery-trigger {
       width: 100%;
-      height: 190px;
+      height: auto;
+      aspect-ratio: 4 / 5;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid rgba(18, 16, 14, 0.14);
@@ -714,12 +824,6 @@
       background-color: var(--bg-black-alt);
       cursor: pointer;
       display: block;
-    }
-
-    @media (min-width: 640px) {
-      .gallery-trigger {
-        height: 230px;
-      }
     }
 
     .gallery-trigger img {
@@ -829,7 +933,7 @@
       cursor: pointer;
     }
 
-    /* 3. BOOKING: Heading "Check Your Date", exact intro, CALL TREY & TEXT TREY above form, SMS pre-fill on submit */
+    /* 8. BOOKING: Heading "Check Your Date", SMS pre-fill with human-readable date and sms:+12817236953?&body= */
     .booking-section {
       background-color: var(--bg-black-alt);
       color: var(--cream);
@@ -838,55 +942,6 @@
     .booking-container {
       max-width: 680px;
       margin: 0 auto;
-    }
-
-    .direct-action-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .btn-call-trey {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 52px;
-      padding: 0 14px;
-      border-radius: 8px;
-      background-color: var(--gold);
-      color: var(--ink-black);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-call-trey:hover {
-      background-color: var(--gold-hover);
-    }
-
-    .btn-text-trey {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 52px;
-      padding: 0 14px;
-      border-radius: 8px;
-      background-color: var(--bg-black-alt);
-      color: var(--cream);
-      border: 1.5px solid var(--gold);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-text-trey:hover {
-      background-color: var(--gold);
-      color: var(--ink-black);
     }
 
     .booking-card {
@@ -908,6 +963,13 @@
       font-weight: 600;
       color: var(--ink-black);
       line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .booking-how-it-works {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #4A443C;
       margin-bottom: 20px;
     }
 
@@ -1029,7 +1091,19 @@
       margin-top: 10px;
     }
 
-    /* 8. FOOTER: Trim vertical space, centered CHECK YOUR DATE button 320px max-width, 54px exact height, 8px radius, 20px above phone */
+    .booking-prefer-line {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .booking-prefer-line a {
+      text-decoration: underline;
+    }
+
+    /* 9. FOOTER: Trim vertical space, centered CHECK YOUR DATE button 320px max-width, 54px exact height, 8px radius, 20px above phone, email under phone */
     .site-footer {
       background-color: var(--bg-black-alt);
       color: var(--cream);
@@ -1143,13 +1217,28 @@
       color: var(--gold);
     }
 
+    .footer-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+    }
+
+    .footer-email:hover {
+      color: var(--cream);
+    }
+
     .footer-copyright {
       font-size: 12px;
       color: var(--soft-grey);
       margin-top: 10px;
     }
 
-    /* 7. STICKY BOTTOM BAR: 56px + safe-area, two equal halves, gold left CHECK YOUR DATE, black right CALL TREY; hidden over hero, booking, lightbox, or menu */
+    /* STICKY BOTTOM BAR: 56px + safe-area, two equal halves, gold left CHECK YOUR DATE, black right CALL TREY; hidden over hero, booking, lightbox, or menu */
     .sticky-bottom-bar {
       position: fixed;
       bottom: 0;
@@ -1214,7 +1303,7 @@
 </head>
 <body>
 
-  <!-- 1. HEADER -->
+  <!-- HEADER -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="#top" class="brand-link" aria-label="DJ Tre-Z Home">
@@ -1251,7 +1340,7 @@
     </ul>
   </div>
 
-  <!-- 2. HERO -->
+  <!-- HERO -->
   <section class="hero-section" id="top">
     <img src="photos/photo-1.jpg" alt="DJ Tre-Z, Trey Ryans, at his booth in a black suit" class="hero-bg-photo photo-grade--hero" />
     <div class="hero-scrim" aria-hidden="true"></div>
@@ -1265,7 +1354,7 @@
     </div>
   </section>
 
-  <!-- 4. ABOUT -->
+  <!-- ABOUT -->
   <section class="section-block about-section" id="about">
     <div class="section-inner">
       <div class="about-grid">
@@ -1283,7 +1372,7 @@
     </div>
   </section>
 
-  <!-- 5. SERVICES -->
+  <!-- SERVICES -->
   <section class="section-block services-section" id="services">
     <div class="section-inner">
       <div class="section-head">
@@ -1302,7 +1391,9 @@
           </div>
           <h3 class="service-name">Weddings</h3>
           <p class="service-desc">Music for your entrance, first dance and reception. Cocktail hour music is available, with ceremony sound offered as an optional add-on.</p>
-          <a href="#booking" class="service-check-link" data-event-type="Wedding">CHECK YOUR DATE &rarr;</a>
+          <div class="service-check-links">
+            <a href="#booking" class="service-check-link" data-event-type="Wedding">PLAN YOUR WEDDING &rarr;</a>
+          </div>
         </article>
 
         <!-- Private Parties -->
@@ -1313,7 +1404,9 @@
           </div>
           <h3 class="service-name">Private Parties</h3>
           <p class="service-desc">Birthdays, anniversaries and celebrations with the people who matter most. Tell Trey what you want to hear and what gets your guests dancing.</p>
-          <a href="#booking" class="service-check-link" data-event-type="Private Party">CHECK YOUR DATE &rarr;</a>
+          <div class="service-check-links">
+            <a href="#booking" class="service-check-link" data-event-type="Private Party">PLAN YOUR PARTY &rarr;</a>
+          </div>
         </article>
 
         <!-- Corporate & School Events -->
@@ -1323,72 +1416,65 @@
             <img src="photos/crowd-corporate.jpg" alt="Corporate event stage lighting and crowd atmosphere" class="photo-grade" />
           </div>
           <h3 class="service-name">Corporate &amp; School Events</h3>
-          <p class="service-desc">Share your event schedule, announcement times and music guidelines so Trey can plan the sound for your occasion.</p>
-          <a href="#booking" class="service-check-link" data-event-type="Corporate Event">CHECK YOUR DATE &rarr;</a>
+          <p class="service-desc">Polished sound and a DJ who keeps your program on schedule — send Trey your timeline and announcement list, and he'll plan the night around it.</p>
+          <div class="service-check-links">
+            <a href="#booking" class="service-check-link" data-event-type="Corporate Event">CORPORATE EVENT &rarr;</a>
+            <a href="#booking" class="service-check-link" data-event-type="School Event">SCHOOL EVENT &rarr;</a>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 6. GALLERY -->
+  <!-- 6. SIGNATURE MOMENT -->
+  <section class="signature-moment" aria-label="Evening atmosphere">
+    <img src="photos/crowd-outdoor.jpg" alt="Dancer in a gold dress under string lights at an outdoor evening celebration" class="photo-grade" />
+    <div class="signature-moment-scrim" aria-hidden="true"></div>
+    <div class="signature-moment-copy">
+      <p class="signature-moment-line-1">The song comes on.</p>
+      <p class="signature-moment-line-2">Everybody gets up.</p>
+    </div>
+  </section>
+
+  <!-- 7. GALLERY -->
   <section class="section-block gallery-section" id="gallery">
     <div class="section-inner">
       <div class="section-head">
         <p class="section-label">GALLERY</p>
         <h2 class="section-title section-title--black">On the Decks</h2>
         <div class="gold-divider"></div>
-        <p class="section-lead section-lead--black">The atmosphere. The dance floor. Houston.</p>
+        <p class="section-lead section-lead--black">Meet the DJ. See the setup.</p>
       </div>
 
       <div class="gallery-grid">
-        <div class="gallery-item">
-          <!-- CROWD IMAGE SLOT: photos/crowd-wedding.jpg — generated atmosphere image, to be placed here -->
-          <button type="button" class="gallery-trigger" data-src="photos/crowd-wedding.jpg" data-caption="Wedding Atmosphere">
-            <img src="photos/crowd-wedding.jpg" alt="Wedding Atmosphere" class="photo-grade" />
-          </button>
-          <p class="gallery-caption">Wedding Atmosphere</p>
+        <div class="gallery-first-row">
+          <div class="gallery-item">
+            <button type="button" class="gallery-trigger" data-src="photos/photo-3.jpg" data-caption="Outdoor Setup — Any Venue">
+              <img src="photos/photo-3.jpg" alt="Outdoor Setup — Any Venue" class="photo-grade" />
+            </button>
+            <p class="gallery-caption">Outdoor Setup — Any Venue</p>
+          </div>
+
+          <div class="gallery-item">
+            <button type="button" class="gallery-trigger" data-src="photos/photo-10.jpg" data-caption="Indoor Setup — Full Sound">
+              <img src="photos/photo-10.jpg" alt="Indoor Setup — Full Sound" class="photo-grade" />
+            </button>
+            <p class="gallery-caption">Indoor Setup — Full Sound</p>
+          </div>
         </div>
 
-        <div class="gallery-item">
-          <!-- CROWD IMAGE SLOT: photos/crowd-party.jpg — generated atmosphere image, to be placed here -->
-          <button type="button" class="gallery-trigger" data-src="photos/crowd-party.jpg" data-caption="Private Party Atmosphere">
-            <img src="photos/crowd-party.jpg" alt="Private Party Atmosphere" class="photo-grade" />
-          </button>
-          <p class="gallery-caption">Private Party Atmosphere</p>
-        </div>
-
-        <div class="gallery-item">
-          <!-- CROWD IMAGE SLOT: photos/crowd-outdoor.jpg — generated atmosphere image, to be placed here -->
-          <button type="button" class="gallery-trigger" data-src="photos/crowd-outdoor.jpg" data-caption="Evening Atmosphere">
-            <img src="photos/crowd-outdoor.jpg" alt="Evening Atmosphere" class="photo-grade" />
-          </button>
-          <p class="gallery-caption">Evening Atmosphere</p>
-        </div>
-
-        <div class="gallery-item">
-          <button type="button" class="gallery-trigger gallery-trigger--artwork" data-src="photos/photo-4.jpg" data-caption="DJ Tre-Z Brand Artwork">
-            <img src="photos/photo-4.jpg" alt="DJ Tre-Z Brand Artwork" class="photo-grade" />
-          </button>
-          <p class="gallery-caption">DJ Tre-Z Brand Artwork</p>
-        </div>
-
-        <div class="gallery-item">
-          <button type="button" class="gallery-trigger" data-src="photos/photo-3.jpg" data-caption="Outdoor DJ Setup">
-            <img src="photos/photo-3.jpg" alt="Outdoor DJ Setup" class="photo-grade" />
-          </button>
-          <p class="gallery-caption">Outdoor DJ Setup</p>
-        </div>
-
-        <div class="gallery-item">
-          <button type="button" class="gallery-trigger" data-src="photos/photo-10.jpg" data-caption="Indoor DJ Setup">
-            <img src="photos/photo-10.jpg" alt="Indoor DJ Setup" class="photo-grade" />
-          </button>
-          <p class="gallery-caption">Indoor DJ Setup</p>
+        <div class="gallery-artwork-row">
+          <div class="gallery-item gallery-item--artwork">
+            <button type="button" class="gallery-trigger gallery-trigger--artwork" data-src="photos/photo-4.jpg" data-caption="DJ Tre-Z Brand Artwork">
+              <img src="photos/photo-4.jpg" alt="DJ Tre-Z Brand Artwork" class="photo-grade" />
+            </button>
+            <p class="gallery-caption">DJ Tre-Z Brand Artwork</p>
+          </div>
         </div>
       </div>
 
       <div class="gallery-cta-wrap">
-        <a href="#booking" class="hero-cta-btn">BOOK YOUR DATE</a>
+        <a href="#booking" class="hero-cta-btn">CHECK YOUR DATE</a>
       </div>
     </div>
   </section>
@@ -1406,7 +1492,7 @@
     </div>
   </div>
 
-  <!-- 3. BOOKING -->
+  <!-- 8. BOOKING -->
   <section class="section-block booking-section" id="booking">
     <div class="section-inner booking-container">
       <div class="section-head">
@@ -1416,13 +1502,9 @@
         <p class="section-lead section-lead--cream">Tell Trey about your event. He'll confirm availability and pricing with you directly.</p>
       </div>
 
-      <div class="direct-action-pair">
-        <a href="tel:+12817236953" class="btn-call-trey">CALL TREY</a>
-        <a href="sms:+12817236953" class="btn-text-trey">TEXT TREY</a>
-      </div>
-
       <div class="booking-card">
         <h3 class="booking-card-title">Your Event Details</h3>
+        <p class="booking-how-it-works">Enter your event details below. Your messaging app will open with everything filled in. Review your message and press Send to reach Trey directly.</p>
 
         <form id="bookingForm" class="booking-form" novalidate>
           <div class="field-group">
@@ -1477,10 +1559,12 @@
 
         <p class="form-sms-hint">Your text app opens with your details filled in — just press send.</p>
       </div>
+
+      <p class="booking-prefer-line">Prefer to talk? <a href="tel:+12817236953">Call Trey</a> · <a href="sms:+12817236953">Text Trey</a></p>
     </div>
   </section>
 
-  <!-- 8. FOOTER -->
+  <!-- 9. FOOTER -->
   <footer class="site-footer" id="footer">
     <div class="footer-inner">
       <div class="footer-logo">
@@ -1496,11 +1580,12 @@
       </nav>
       <a href="#booking" class="footer-cta-btn">CHECK YOUR DATE</a>
       <a href="tel:+12817236953" class="footer-phone">281-723-6953</a>
+      <a href="mailto:djtrez.sssevents@gmail.com" class="footer-email">djtrez.sssevents@gmail.com</a>
       <p class="footer-copyright">© 2026 DJ Tre-Z · Sophisticated Styles And Sounds · Houston, Texas. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- 7. STICKY BOTTOM BAR -->
+  <!-- STICKY BOTTOM BAR -->
   <div class="sticky-bottom-bar" id="stickyBottomBar" role="region" aria-label="Quick booking actions">
     <a href="#booking" class="sticky-btn-gold">CHECK YOUR DATE</a>
     <a href="tel:+12817236953" class="sticky-btn-call">CALL TREY</a>
@@ -1568,7 +1653,7 @@
         }
       });
 
-      // Pre-select event type when clicking CHECK YOUR DATE on a service row
+      // Pre-select event type when clicking a service link
       const typeSelect = document.getElementById('eventType');
       const serviceLinks = document.querySelectorAll('.service-check-link[data-event-type]');
       serviceLinks.forEach(function (link) {
@@ -1679,6 +1764,13 @@
           return;
         }
 
+        const formattedDate = new Date(dateVal + 'T12:00:00').toLocaleDateString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+
         const lines = [
           'DJ Tre-Z Date Request',
           'Name: ' + nameVal,
@@ -1687,13 +1779,13 @@
         if (emailVal) {
           lines.push('Email: ' + emailVal);
         }
-        lines.push('Date: ' + dateVal);
+        lines.push('Date: ' + formattedDate);
         lines.push('Event type: ' + typeVal);
         if (detailsVal) {
           lines.push('Details: ' + detailsVal);
         }
         const smsBody = encodeURIComponent(lines.join('\n'));
-        window.location.href = 'sms:+12817236953?body=' + smsBody;
+        window.location.href = 'sms:+12817236953?&body=' + smsBody;
       });
     })();
   </script>
