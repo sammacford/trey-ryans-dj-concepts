@@ -162,13 +162,11 @@
       right: 0;
       z-index: 100;
       background: linear-gradient(180deg, rgba(13, 11, 12, 0.55) 0%, rgba(13, 11, 12, 0.16) 65%, rgba(13, 11, 12, 0) 100%);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-      border-bottom: 1px solid transparent;
+      transition: background-color 0.25s ease;
     }
 
     .site-header.is-scrolled {
       background: var(--bg-black-alt);
-      border-bottom-color: rgba(201, 162, 39, 0.22);
     }
 
     .header-inner {
@@ -315,6 +313,20 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .menu-toggle-btn .menu-bars {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-toggle-btn .menu-bars span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: var(--cream);
+      border-radius: 2px;
     }
 
     @media (min-width: 768px) {
@@ -1224,7 +1236,7 @@
 
       <div class="header-controls">
         <a href="tel:+12817236953" class="header-pill-btn">Call 281-723-6953</a>
-        <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-expanded="false" aria-controls="phoneMenuDrawer">MENU</button>
+        <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Menu" aria-expanded="false" aria-controls="phoneMenuDrawer"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
       </div>
     </div>
   </header>
