@@ -562,6 +562,32 @@
       background-color: var(--gold-hover);
     }
 
+    /* MUSIC PLAYER (Dec 20, 2026 addition — Trey's step-9 song pick): tap-to-play gold pill under the hero CTA; these are the player's only styles */
+    .vibe-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 20px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background-color: var(--gold);
+      color: var(--ink-black);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .vibe-pill:hover {
+      background-color: var(--gold-hover);
+    }
+
     .hero-booking-note {
       font-size: 13px;
       font-weight: 500;
@@ -1358,6 +1384,8 @@
       <p class="hero-subtitle">Sophisticated Styles And Sounds</p>
       <p class="hero-statement">Your night, sounding exactly the way you pictured it.</p>
       <a href="#booking" class="hero-cta-btn">CHECK YOUR DATE</a>
+      <button type="button" class="vibe-pill" id="vibeToggle" aria-pressed="false">▶ Play the vibe</button>
+      <audio id="vibeAudio" src="audio/tre-vibe.mp3" loop preload="none"></audio>
       <p class="hero-booking-note">Now booking 2027 dates in Houston.</p>
     </div>
   </section>
@@ -1793,6 +1821,24 @@
         const smsBody = encodeURIComponent(lines.join('\n'));
         window.location.href = 'sms:+12817236953?&body=' + smsBody;
       });
+
+      // Music player: tap-to-play only (no autoplay); volume set on play
+      const vibeAudio = document.getElementById('vibeAudio');
+      const vibeToggle = document.getElementById('vibeToggle');
+      if (vibeAudio && vibeToggle) {
+        vibeToggle.addEventListener('click', function () {
+          if (vibeAudio.paused) {
+            vibeAudio.volume = 0.35;
+            vibeAudio.play();
+            vibeToggle.textContent = '❚❚ Pause';
+            vibeToggle.setAttribute('aria-pressed', 'true');
+          } else {
+            vibeAudio.pause();
+            vibeToggle.textContent = '▶ Play the vibe';
+            vibeToggle.setAttribute('aria-pressed', 'false');
+          }
+        });
+      }
     })();
   </script>
 </body>
