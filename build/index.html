@@ -588,6 +588,28 @@
       background-color: var(--gold-hover);
     }
 
+    /* PREVIEW SCREEN (Sam's direction, Dec 21, 2026): an all-black screen with
+       Tre-Z's logo big and nothing else on it; it slowly dissipates over five
+       seconds into the main site */
+    .entry-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+    }
+
+    .entry-splash-logo {
+      width: min(80vw, 430px);
+      max-height: 84vh;
+      object-fit: contain;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 80%, transparent 99%);
+      mask-image: radial-gradient(ellipse at center, #000 80%, transparent 99%);
+    }
+
     .hero-booking-note {
       font-size: 13px;
       font-weight: 500;
@@ -1337,6 +1359,14 @@
 </head>
 <body>
 
+  <!-- PREVIEW SCREEN (Sam's direction, Dec 21, 2026): all black, Tre-Z's logo
+       big, nothing else on it; it slowly dissipates over five seconds into the
+       main site. A tap on it starts the music and finishes the fade at once. -->
+  <div class="entry-splash" id="entrySplash" aria-hidden="true">
+    <img src="photos/logo.jpg" alt="" class="entry-splash-logo" />
+  </div>
+  <noscript><style>.entry-splash { display: none; }</style></noscript>
+
   <!-- HEADER -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
@@ -1868,6 +1898,27 @@
         vibeAudio.addEventListener('pause', function () { if (vibeStoppedByUser) vibeShowStopped(); });
         vibeArmAutoplay();
         vibeStart();
+
+        // Preview screen: holds a beat, then dissipates over the rest of its
+        // five seconds into the main site. A tap on it starts the music (the
+        // tap is the touch phones require) and finishes the fade at once.
+        const entrySplash = document.getElementById('entrySplash');
+        if (entrySplash) {
+          let splashGone = false;
+          document.body.style.overflow = 'hidden';
+          function dismissSplash(fast) {
+            if (splashGone) return;
+            splashGone = true;
+            const fadeMs = fast ? 600 : 4200;
+            entrySplash.style.transition = 'opacity ' + fadeMs + 'ms ease';
+            entrySplash.style.opacity = '0';
+            entrySplash.style.pointerEvents = 'none';
+            document.body.style.overflow = '';
+            setTimeout(function () { entrySplash.style.display = 'none'; }, fadeMs + 100);
+          }
+          entrySplash.addEventListener('click', function () { vibeStart(); dismissSplash(true); });
+          setTimeout(function () { dismissSplash(false); }, 800);
+        }
       }
     })();
   </script>
