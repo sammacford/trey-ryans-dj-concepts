@@ -1361,7 +1361,9 @@
 
   <!-- PREVIEW SCREEN (Sam's direction, Dec 21, 2026): all black, Tre-Z's logo
        big, nothing else on it; it slowly dissipates over five seconds into the
-       main site. A tap on it starts the music and finishes the fade at once. -->
+       main site. There is no button on it and nothing to tap — it fades on
+       its own. Once the main site is up, the first touch or scroll starts
+       the music (the autoplay arming in the player script). -->
   <div class="entry-splash" id="entrySplash" aria-hidden="true">
     <img src="photos/logo.jpg" alt="" class="entry-splash-logo" />
   </div>
@@ -1900,24 +1902,20 @@
         vibeStart();
 
         // Preview screen: holds a beat, then dissipates over the rest of its
-        // five seconds into the main site. A tap on it starts the music (the
-        // tap is the touch phones require) and finishes the fade at once.
+        // five seconds into the main site. No button, no tap — it fades on
+        // its own (Sam's correction, Dec 21, 2026). The music starts when the
+        // visitor first touches or scrolls the main site, via the autoplay
+        // arming above.
         const entrySplash = document.getElementById('entrySplash');
         if (entrySplash) {
-          let splashGone = false;
           document.body.style.overflow = 'hidden';
-          function dismissSplash(fast) {
-            if (splashGone) return;
-            splashGone = true;
-            const fadeMs = fast ? 600 : 4200;
-            entrySplash.style.transition = 'opacity ' + fadeMs + 'ms ease';
+          setTimeout(function () {
+            entrySplash.style.transition = 'opacity 4200ms ease';
             entrySplash.style.opacity = '0';
             entrySplash.style.pointerEvents = 'none';
             document.body.style.overflow = '';
-            setTimeout(function () { entrySplash.style.display = 'none'; }, fadeMs + 100);
-          }
-          entrySplash.addEventListener('click', function () { vibeStart(); dismissSplash(true); });
-          setTimeout(function () { dismissSplash(false); }, 800);
+            setTimeout(function () { entrySplash.style.display = 'none'; }, 4300);
+          }, 800);
         }
       }
     })();
