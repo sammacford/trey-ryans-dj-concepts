@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music start diagnostic</title>
+<style>body{background:#111;color:#eee;font-family:monospace;margin:0;padding:16px}h1{font-size:18px}
+#log{background:#000;border:1px solid #444;padding:10px;font-size:12px;line-height:1.5;height:55vh;overflow:auto;white-space:pre-wrap}
+.vibe-pill{font-size:18px;padding:12px 20px;margin:12px 0}
+.spacer{height:120vh;background:linear-gradient(#111,#333,#111)}p{font-size:14px}</style></head>
+<body>
+<h1>Music start diagnostic</h1>
+<p>Status updates every second. Scroll down with your finger, then screenshot this page and send it.</p>
+<button type="button" class="vibe-pill" id="vibeToggle" aria-pressed="false">&#9654; Play the vibe</button>
+<audio id="vibeAudio" src="../build/audio/tre-vibe.mp3" loop preload="auto"></audio>
+<div id="status">status: starting</div>
+<div id="log"></div>
+<div class="spacer"></div>
+<p>Bottom of the page.</p>
+<script>
+var logEl = document.getElementById('log');
+function log(msg){ var t = new Date(); var s = t.toTimeString().slice(0,8) + '.' + String(t.getMilliseconds()).padStart(3,'0'); logEl.textContent += s + '  ' + msg + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+log('page loaded');
+setInterval(function(){ var a = document.getElementById('vibeAudio'); document.getElementById('status').textContent = 'status: paused=' + a.paused + ' muted=' + a.muted + ' vol=' + a.volume + ' t=' + a.currentTime.toFixed(1) + ' ready=' + a.readyState; }, 1000);
+</script>
+<script>
+// Warm up silently. Only a visitor gesture can request audible playback.
+      const vibeAudio = document.getElementById('vibeAudio');
+      const vibeToggle = document.getElementById('vibeToggle');
+      if (vibeAudio && vibeToggle) {
+        const inputs = ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointermove', 'pointerup', 'click', 'keydown'];
+        let stoppedByUser = false;
+        let wantsSound = false;
+        let playing = false;
+        let retry;
+        let scrollsLeft = 0;
+
+        function audible() {
+          return playing && !vibeAudio.paused && !vibeAudio.muted && vibeAudio.volume > 0;
+        }
+        function updatePill() {
+          const on = audible();
+          if (on) disarm();
+          const label = on ? '❚❚ Pause' : '▶ Play the vibe';
+          if (vibeToggle.textContent !== label) vibeToggle.textContent = label;
+          vibeToggle.setAttribute('aria-pressed', String(on));
+        }
+        function onPlaying() {
+          if (vibeAudio.paused || stoppedByUser) return;
+          playing = true;
+          updatePill();
+        }
+        function attemptPlay() {
+          const attempt = vibeAudio.play();
+          if (attempt && attempt.then) attempt.then(function(){ log('play() RESOLVED, paused=' + vibeAudio.paused + ' muted=' + vibeAudio.muted); onPlaying(); }, function(e){ log('play() REJECTED: ' + (e && e.name)); updatePill(); });
+        }
+        function warmUp() {
+          if (stoppedByUser || wantsSound || !vibeAudio.paused) return;
+          attemptPlay();
+        }
+        function requestSound() {
+          log('requestSound: paused=' + vibeAudio.paused + ' muted=' + vibeAudio.muted + ' vol=' + vibeAudio.volume + ' playingFlag=' + playing);
+          if (stoppedByUser || audible()) return;
+          wantsSound = true;
+          clearTimeout(retry);
+          vibeAudio.muted = false;
+          vibeAudio.volume = 0.35;
+          if (vibeAudio.paused) attemptPlay();
+          updatePill();
+        }
+        function gesture(event) {
+          log('gesture: ' + event.type);
+          if (event.type === 'pointermove' && event.pointerType !== 'touch') return;
+          if (stoppedByUser || event.composedPath().includes(vibeToggle)) return;
+          if (event.type === 'touchstart' ||
+              (event.type === 'pointerdown' && event.pointerType === 'touch')) {
+            scrollsLeft = 8;
+          }
+          requestSound();
+        }
+        function onTouchScroll() {
+          log('scroll event: scrollsLeft=' + scrollsLeft);
+          if (stoppedByUser || scrollsLeft <= 0) return;
+          scrollsLeft--;
+          requestSound();
+        }
+        function disarm() {
+          window.removeEventListener('scroll', onTouchScroll, true);
+          inputs.forEach(function (type) {
+            window.removeEventListener(type, gesture, true);
+          });
+        }
+        vibeAudio.addEventListener('playing', function(){ log('EVENT playing, muted=' + vibeAudio.muted + ' vol=' + vibeAudio.volume); onPlaying(); });
+        ['pause', 'waiting', 'ended', 'error'].forEach(function (type) {
+          vibeAudio.addEventListener(type, function () {
+            playing = false;
+            updatePill();
+          });
+        });
+        vibeAudio.addEventListener('volumechange', updatePill);
+        vibeAudio.addEventListener('loadeddata', warmUp, { once: true });
+        vibeAudio.addEventListener('canplay', warmUp, { once: true });
+        inputs.forEach(function (type) {
+          window.addEventListener(type, gesture, { capture: true, passive: true });
+        });
+        window.addEventListener('scroll', onTouchScroll, { capture: true, passive: true });
+        vibeToggle.addEventListener('click', function () {
+          if (!audible()) {
+            stoppedByUser = false;
+            requestSound();
+            return;
+          }
+          stoppedByUser = true;
+          wantsSound = false;
+          clearTimeout(retry);
+          disarm();
+          vibeAudio.pause();
+          playing = false;
+          updatePill();
+        });
+        vibeAudio.preload = 'auto';
+        vibeAudio.loop = true;
+        vibeAudio.muted = true;
+        vibeAudio.volume = 0;
+        vibeAudio.load();
+        warmUp();
+        retry = setTimeout(warmUp, 650);
+      }
+</script>
+</body></html>
