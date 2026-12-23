@@ -1859,11 +1859,9 @@
       const vibeToggle = document.getElementById('vibeToggle');
       if (vibeAudio && vibeToggle) {
         const inputs = ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'keydown'];
-        const targetVolume = 0.35;
         let stoppedByUser = false;
         let wantsSound = false;
         let playing = false;
-        let fade = null;
         let retry;
         let scrollsLeft = 0;
 
@@ -1876,35 +1874,10 @@
           if (vibeToggle.textContent !== label) vibeToggle.textContent = label;
           vibeToggle.setAttribute('aria-pressed', String(on));
         }
-        function stopFade() {
-          cancelAnimationFrame(fade);
-          fade = null;
-        }
-        function fadeIn() {
-          if (fade !== null || stoppedByUser || !wantsSound || !audible() ||
-              vibeAudio.volume >= targetVolume) return;
-          const start = performance.now();
-          const initial = vibeAudio.volume;
-          function step(now) {
-            if (stoppedByUser || !audible()) {
-              fade = null;
-              return;
-            }
-            const progress = Math.min(1, Math.max(0, (now - start) / 1000));
-            vibeAudio.volume = initial + (targetVolume - initial) * progress;
-            if (progress < 1) fade = requestAnimationFrame(step);
-            else {
-              fade = null;
-              updatePill();
-            }
-          }
-          fade = requestAnimationFrame(step);
-        }
         function onPlaying() {
           if (vibeAudio.paused || stoppedByUser) return;
           playing = true;
           updatePill();
-          fadeIn();
         }
         function attemptPlay() {
           const attempt = vibeAudio.play();
@@ -1919,10 +1892,9 @@
           wantsSound = true;
           clearTimeout(retry);
           vibeAudio.muted = false;
-          if (vibeAudio.volume === 0 && fade === null) vibeAudio.volume = 0.005;
+          vibeAudio.volume = 0.35;
           if (vibeAudio.paused) attemptPlay();
           updatePill();
-          fadeIn();
         }
         function gesture(event) {
           if (stoppedByUser || event.composedPath().includes(vibeToggle)) return;
@@ -1947,7 +1919,6 @@
         ['pause', 'waiting', 'ended', 'error'].forEach(function (type) {
           vibeAudio.addEventListener(type, function () {
             playing = false;
-            stopFade();
             updatePill();
           });
         });
@@ -1968,7 +1939,6 @@
           wantsSound = false;
           clearTimeout(retry);
           disarm();
-          stopFade();
           vibeAudio.pause();
           playing = false;
           updatePill();
