@@ -1854,12 +1854,7 @@
         window.location.href = 'sms:+12817236953?&body=' + smsBody;
       });
 
-      // Music player (Sam's direction, Dec 21, 2026): the song comes on by
-      // itself. Browsers block sound before the visitor has touched the page,
-      // so the player tries autoplay on load and, where that is blocked,
-      // starts on the visitor's first tap, click, scroll or key press. The
-      // pill always shows the state: Pause while playing, Play the vibe while
-      // stopped. Once a visitor pauses, autoplay never restarts it.
+      // Try on load, then retry directly on input until playback starts.
       const vibeAudio = document.getElementById('vibeAudio');
       const vibeToggle = document.getElementById('vibeToggle');
       if (vibeAudio && vibeToggle) {
@@ -1872,33 +1867,52 @@
           vibeToggle.textContent = '▶ Play the vibe';
           vibeToggle.setAttribute('aria-pressed', 'false');
         }
-        function vibeStart() {
-          if (vibeStoppedByUser || !vibeAudio.paused) return;
-          vibeAudio.volume = 0.35;
-          const attempt = vibeAudio.play();
-          if (attempt && attempt.then) {
-            attempt.then(vibeShowPlaying).catch(function () { /* still blocked; next touch retries */ });
-          } else {
-            vibeShowPlaying();
-          }
-        }
-        function vibeArmAutoplay() {
-          ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown'].forEach(function (evt) {
-            window.addEventListener(evt, vibeStart, { passive: true });
+        const vibeInputs = ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'keydown'];
+        function vibeDisarm() {
+          vibeInputs.forEach(function (evt) {
+            window.removeEventListener(evt, vibeGesture, true);
           });
         }
+        function vibePlaying() {
+          if (vibeStoppedByUser || vibeAudio.paused) return;
+          vibeDisarm();
+          vibeShowPlaying();
+        }
+        function vibeStart() {
+          if (vibeStoppedByUser || !vibeAudio.paused) return;
+          const attempt = vibeAudio.play();
+          if (attempt && attempt.then) {
+            attempt.then(vibePlaying, function () {
+              // Keep listening after a denied attempt.
+              if (vibeAudio.paused) vibeShowStopped();
+            });
+          }
+        }
+        function vibeGesture(event) {
+          if (vibeStoppedByUser || event.composedPath().includes(vibeToggle)) return;
+          vibeStart();
+        }
+        vibeAudio.preload = 'auto';
+        vibeAudio.volume = 0.35;
+        vibeAudio.load();
+        vibeAudio.addEventListener('playing', vibePlaying);
+        vibeAudio.addEventListener('pause', function () {
+          if (vibeAudio.paused) vibeShowStopped();
+        });
+        vibeInputs.forEach(function (evt) {
+          window.addEventListener(evt, vibeGesture, { capture: true, passive: true });
+        });
         vibeToggle.addEventListener('click', function () {
           if (vibeAudio.paused) {
             vibeStoppedByUser = false;
             vibeStart();
           } else {
             vibeStoppedByUser = true;
+            vibeDisarm();
             vibeAudio.pause();
             vibeShowStopped();
           }
         });
-        vibeAudio.addEventListener('pause', function () { if (vibeStoppedByUser) vibeShowStopped(); });
-        vibeArmAutoplay();
         vibeStart();
 
         // Preview screen: holds a beat, then dissipates over the rest of its
