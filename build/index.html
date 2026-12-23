@@ -1854,66 +1854,116 @@
         window.location.href = 'sms:+12817236953?&body=' + smsBody;
       });
 
-      // Try on load, then retry directly on input until playback starts.
+      // Warm up silently. Only a visitor gesture can request audible playback.
       const vibeAudio = document.getElementById('vibeAudio');
       const vibeToggle = document.getElementById('vibeToggle');
       if (vibeAudio && vibeToggle) {
-        let vibeStoppedByUser = false;
-        function vibeShowPlaying() {
-          vibeToggle.textContent = '❚❚ Pause';
-          vibeToggle.setAttribute('aria-pressed', 'true');
+        const inputs = ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'keydown'];
+        const targetVolume = 0.35;
+        let stoppedByUser = false;
+        let wantsSound = false;
+        let playing = false;
+        let fade = 0;
+        let retry;
+
+        function audible() {
+          return playing && !vibeAudio.paused && !vibeAudio.muted && vibeAudio.volume > 0;
         }
-        function vibeShowStopped() {
-          vibeToggle.textContent = '▶ Play the vibe';
-          vibeToggle.setAttribute('aria-pressed', 'false');
+        function updatePill() {
+          const on = audible();
+          const label = on ? '❚❚ Pause' : '▶ Play the vibe';
+          if (vibeToggle.textContent !== label) vibeToggle.textContent = label;
+          vibeToggle.setAttribute('aria-pressed', String(on));
         }
-        const vibeInputs = ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'keydown'];
-        function vibeDisarm() {
-          vibeInputs.forEach(function (evt) {
-            window.removeEventListener(evt, vibeGesture, true);
+        function stopFade() {
+          cancelAnimationFrame(fade);
+          fade = 0;
+        }
+        function fadeIn() {
+          if (fade || stoppedByUser || !wantsSound || !audible() ||
+              vibeAudio.volume >= targetVolume) return;
+          const start = performance.now();
+          const initial = vibeAudio.volume;
+          function step(now) {
+            fade = 0;
+            if (stoppedByUser || !audible()) return;
+            const progress = Math.min(1, Math.max(0, (now - start) / 1000));
+            vibeAudio.volume = initial + (targetVolume - initial) * progress;
+            if (progress < 1) fade = requestAnimationFrame(step);
+            else updatePill();
+          }
+          fade = requestAnimationFrame(step);
+        }
+        function onPlaying() {
+          if (vibeAudio.paused || stoppedByUser) return;
+          playing = true;
+          updatePill();
+          fadeIn();
+        }
+        function attemptPlay() {
+          const attempt = vibeAudio.play();
+          if (attempt && attempt.then) attempt.then(onPlaying, updatePill);
+        }
+        function warmUp() {
+          if (stoppedByUser || wantsSound || !vibeAudio.paused) return;
+          attemptPlay();
+        }
+        function requestSound() {
+          if (stoppedByUser || audible()) return;
+          wantsSound = true;
+          clearTimeout(retry);
+          // Start just above zero inside the gesture, even if mute is the only gate.
+          vibeAudio.volume = 0.005;
+          vibeAudio.muted = false;
+          if (vibeAudio.paused) attemptPlay();
+          updatePill();
+          fadeIn();
+        }
+        function gesture(event) {
+          if (stoppedByUser || event.composedPath().includes(vibeToggle)) return;
+          requestSound();
+        }
+        function disarm() {
+          inputs.forEach(function (type) {
+            window.removeEventListener(type, gesture, true);
           });
         }
-        function vibePlaying() {
-          if (vibeStoppedByUser || vibeAudio.paused) return;
-          vibeDisarm();
-          vibeShowPlaying();
-        }
-        function vibeStart() {
-          if (vibeStoppedByUser || !vibeAudio.paused) return;
-          const attempt = vibeAudio.play();
-          if (attempt && attempt.then) {
-            attempt.then(vibePlaying, function () {
-              // Keep listening after a denied attempt.
-              if (vibeAudio.paused) vibeShowStopped();
-            });
-          }
-        }
-        function vibeGesture(event) {
-          if (vibeStoppedByUser || event.composedPath().includes(vibeToggle)) return;
-          vibeStart();
-        }
-        vibeAudio.preload = 'auto';
-        vibeAudio.volume = 0.35;
-        vibeAudio.load();
-        vibeAudio.addEventListener('playing', vibePlaying);
-        vibeAudio.addEventListener('pause', function () {
-          if (vibeAudio.paused) vibeShowStopped();
+        vibeAudio.addEventListener('playing', onPlaying);
+        ['pause', 'waiting', 'ended', 'error'].forEach(function (type) {
+          vibeAudio.addEventListener(type, function () {
+            playing = false;
+            stopFade();
+            updatePill();
+          });
         });
-        vibeInputs.forEach(function (evt) {
-          window.addEventListener(evt, vibeGesture, { capture: true, passive: true });
+        vibeAudio.addEventListener('volumechange', updatePill);
+        vibeAudio.addEventListener('loadeddata', warmUp, { once: true });
+        vibeAudio.addEventListener('canplay', warmUp, { once: true });
+        inputs.forEach(function (type) {
+          window.addEventListener(type, gesture, { capture: true, passive: true });
         });
         vibeToggle.addEventListener('click', function () {
-          if (vibeAudio.paused) {
-            vibeStoppedByUser = false;
-            vibeStart();
-          } else {
-            vibeStoppedByUser = true;
-            vibeDisarm();
-            vibeAudio.pause();
-            vibeShowStopped();
+          if (!audible()) {
+            stoppedByUser = false;
+            requestSound();
+            return;
           }
+          stoppedByUser = true;
+          wantsSound = false;
+          clearTimeout(retry);
+          disarm();
+          stopFade();
+          vibeAudio.pause();
+          playing = false;
+          updatePill();
         });
-        vibeStart();
+        vibeAudio.preload = 'auto';
+        vibeAudio.loop = true;
+        vibeAudio.muted = true;
+        vibeAudio.volume = 0;
+        vibeAudio.load();
+        warmUp();
+        retry = setTimeout(warmUp, 650);
 
         // Preview screen: holds a beat, then dissipates over the rest of its
         // five seconds into the main site. No button, no tap — it fades on
