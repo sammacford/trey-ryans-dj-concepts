@@ -588,18 +588,34 @@
       background-color: var(--gold-hover);
     }
 
-    /* PREVIEW SCREEN (Sam's direction, Dec 21, 2026): an all-black screen with
-       Tre-Z's logo big and nothing else on it; it slowly dissipates over five
-       seconds into the main site */
+    /* Entry waits for a tap. Only the picture fades. */
     .entry-splash {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      appearance: none;
       z-index: 9999;
-      background-color: #000;
+      background: #000;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 12px;
       opacity: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .entry-splash-hint {
+      color: #bdbdbd;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
     }
 
     .entry-splash-logo {
@@ -1359,14 +1375,11 @@
 </head>
 <body>
 
-  <!-- PREVIEW SCREEN (Sam's direction, Dec 21, 2026): all black, Tre-Z's logo
-       big, nothing else on it; it slowly dissipates over five seconds into the
-       main site. There is no button on it and nothing to tap — it fades on
-       its own. Once the main site is up, the first touch or scroll starts
-       the music (the autoplay arming in the player script). -->
-  <div class="entry-splash" id="entrySplash" aria-hidden="true">
+  <!-- Tap anywhere to enter. -->
+  <button type="button" class="entry-splash" id="entrySplash">
     <img src="photos/logo.jpg" alt="" class="entry-splash-logo" />
-  </div>
+    <span class="entry-splash-hint">Tap to enter</span>
+  </button>
   <noscript><style>.entry-splash { display: none; }</style></noscript>
 
   <!-- HEADER -->
@@ -1927,10 +1940,12 @@
         vibeAudio.addEventListener('volumechange', updatePill);
         vibeAudio.addEventListener('loadeddata', warmUp, { once: true });
         vibeAudio.addEventListener('canplay', warmUp, { once: true });
-        inputs.forEach(function (type) {
-          window.addEventListener(type, gesture, { capture: true, passive: true });
-        });
-        window.addEventListener('scroll', onTouchScroll, { capture: true, passive: true });
+        function armStarters() {
+          inputs.forEach(function (type) {
+            window.addEventListener(type, gesture, { capture: true, passive: true });
+          });
+          window.addEventListener('scroll', onTouchScroll, { capture: true, passive: true });
+        }
         vibeToggle.addEventListener('click', function () {
           if (!audible()) {
             stoppedByUser = false;
@@ -1953,21 +1968,27 @@
         warmUp();
         retry = setTimeout(warmUp, 650);
 
-        // Preview screen: holds a beat, then dissipates over the rest of its
-        // five seconds into the main site. No button, no tap — it fades on
-        // its own (Sam's correction, Dec 21, 2026). The music starts when the
-        // visitor first touches or scrolls the main site, via the autoplay
-        // arming above.
         const entrySplash = document.getElementById('entrySplash');
         if (entrySplash) {
+          const behind = Array.from(document.body.children).filter(function (node) {
+            return node !== entrySplash && !node.inert && !node.matches('script, noscript');
+          });
+          const overflow = document.body.style.overflow;
           document.body.style.overflow = 'hidden';
-          setTimeout(function () {
+          behind.forEach(function (node) { node.inert = true; });
+          entrySplash.addEventListener('click', function () {
+            entrySplash.addEventListener('transitionend', function () {
+              entrySplash.style.display = 'none';
+            }, { once: true });
             entrySplash.style.transition = 'opacity 4200ms ease';
             entrySplash.style.opacity = '0';
             entrySplash.style.pointerEvents = 'none';
-            document.body.style.overflow = '';
-            setTimeout(function () { entrySplash.style.display = 'none'; }, 4300);
-          }, 800);
+            entrySplash.inert = true;
+            document.body.style.overflow = overflow;
+            behind.forEach(function (node) { node.inert = false; });
+            armStarters();
+            requestSound();
+          }, { once: true });
         }
       }
     })();
