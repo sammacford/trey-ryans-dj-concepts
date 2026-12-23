@@ -1865,12 +1865,35 @@
         let playing = false;
         let fade = 0;
         let retry;
+        let retryLoop = null;
+        let retryStarted = false;
+        let scrollsLeft = 0;
+
+        function stopRetries() {
+          clearInterval(retryLoop);
+          retryLoop = null;
+          scrollsLeft = 0;
+        }
+        function startRetries() {
+          if (retryStarted || stoppedByUser || audible()) return;
+          retryStarted = true;
+          let remaining = 20;
+          retryLoop = setInterval(function () {
+            if (stoppedByUser || audible()) {
+              stopRetries();
+              return;
+            }
+            requestSound();
+            if (--remaining === 0) stopRetries();
+          }, 250);
+        }
 
         function audible() {
           return playing && !vibeAudio.paused && !vibeAudio.muted && vibeAudio.volume > 0;
         }
         function updatePill() {
           const on = audible();
+          if (on) stopRetries();
           const label = on ? '❚❚ Pause' : '▶ Play the vibe';
           if (vibeToggle.textContent !== label) vibeToggle.textContent = label;
           vibeToggle.setAttribute('aria-pressed', String(on));
@@ -1909,21 +1932,35 @@
           attemptPlay();
         }
         function requestSound() {
-          if (stoppedByUser || audible()) return;
+          if (stoppedByUser || audible()) {
+            stopRetries();
+            return;
+          }
           wantsSound = true;
           clearTimeout(retry);
-          // Start just above zero inside the gesture, even if mute is the only gate.
-          vibeAudio.volume = 0.005;
           vibeAudio.muted = false;
+          vibeAudio.volume = 0.005;
           if (vibeAudio.paused) attemptPlay();
           updatePill();
           fadeIn();
         }
         function gesture(event) {
           if (stoppedByUser || event.composedPath().includes(vibeToggle)) return;
+          if (event.type === 'touchstart' ||
+              (event.type === 'pointerdown' && event.pointerType === 'touch')) {
+            scrollsLeft = 8;
+          }
+          requestSound();
+          startRetries();
+        }
+        function onTouchScroll() {
+          if (stoppedByUser || scrollsLeft <= 0) return;
+          scrollsLeft--;
           requestSound();
         }
         function disarm() {
+          stopRetries();
+          window.removeEventListener('scroll', onTouchScroll, true);
           inputs.forEach(function (type) {
             window.removeEventListener(type, gesture, true);
           });
@@ -1942,13 +1979,16 @@
         inputs.forEach(function (type) {
           window.addEventListener(type, gesture, { capture: true, passive: true });
         });
+        window.addEventListener('scroll', onTouchScroll, { capture: true, passive: true });
         vibeToggle.addEventListener('click', function () {
           if (!audible()) {
             stoppedByUser = false;
             requestSound();
+            startRetries();
             return;
           }
           stoppedByUser = true;
+          retryStarted = true;
           wantsSound = false;
           clearTimeout(retry);
           disarm();
