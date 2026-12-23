@@ -1858,7 +1858,7 @@
       const vibeAudio = document.getElementById('vibeAudio');
       const vibeToggle = document.getElementById('vibeToggle');
       if (vibeAudio && vibeToggle) {
-        const inputs = ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'keydown'];
+        const inputs = ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointermove', 'pointerup', 'click', 'keydown'];
         let stoppedByUser = false;
         let wantsSound = false;
         let playing = false;
@@ -1870,6 +1870,7 @@
         }
         function updatePill() {
           const on = audible();
+          if (on) disarm();
           const label = on ? '❚❚ Pause' : '▶ Play the vibe';
           if (vibeToggle.textContent !== label) vibeToggle.textContent = label;
           vibeToggle.setAttribute('aria-pressed', String(on));
@@ -1897,6 +1898,7 @@
           updatePill();
         }
         function gesture(event) {
+          if (event.type === 'pointermove' && event.pointerType !== 'touch') return;
           if (stoppedByUser || event.composedPath().includes(vibeToggle)) return;
           if (event.type === 'touchstart' ||
               (event.type === 'pointerdown' && event.pointerType === 'touch')) {
