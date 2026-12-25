@@ -674,9 +674,9 @@
     }
 
     /* ABOUT: full-wall backdrop portrait beside the bio - natural ratio, never cropped. */
-    .about-wall-photo { margin: 0; border-radius: 8px; overflow: hidden; }
+    .about-wall-photo { margin: 0; min-width: 0; border-radius: 8px; overflow: hidden; }
     .about-wall-photo img { display: block; width: 100%; height: auto; }
-    @media (min-width: 860px) { .about-grid { grid-template-columns: 1fr 1.05fr 0.9fr; } }
+    @media (min-width: 860px) { .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 0.9fr); } }
     
     .about-copy-col {
       display: flex;
