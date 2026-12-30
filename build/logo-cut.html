@@ -20,7 +20,7 @@
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
     ctx.drawImage(img, 0, 0);
-    var pts = [[0.50,0.100],[0.857,0.272],[0.857,0.682],[0.50,0.849],[0.143,0.682],[0.143,0.272]];
+    var pts = [[0.50,0.000],[0.811,0.210],[0.811,0.640],[0.50,0.833],[0.189,0.640],[0.189,0.210]];
     ctx.globalCompositeOperation = 'destination-in';
     ctx.beginPath();
     for (var i=0;i<pts.length;i++){ var x=pts[i][0]*W, y=pts[i][1]*H; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
@@ -41,7 +41,7 @@
     status.textContent = 'Done: logo-hex.png is ' + w2 + ' x ' + h2 + ' px (hexagon bounding box, transparent outside). Click Download.';
   };
   img.onerror = function(){ status.textContent = 'FAILED to load photos/logo.jpg'; };
-  img.src = 'photos/logo.jpg';
+  img.src = 'photos/tre-true-logo-reference-from-sam-2026-12-29.jpg';
 })();
 </script>
 </body>
