@@ -36,7 +36,7 @@
     var w2 = maxX-minX+1, h2 = maxY-minY+1;
     var cv2 = document.createElement('canvas');
     cv2.width = w2; cv2.height = h2;
-    cv2.getContext('2d').drawImage(cv, minX, minY, w2, h2, 0, 0, w2, h2);
+    cv2.getContext('2d').drawImage(cv, minX, minY, w2, h2, 0, 0, w2, h2);var d2=cv2.getContext('2d').getImageData(0,0,w2,h2).data;var gMinX=w2,gMinY=h2,gMaxX=-1,gMaxY=-1;function isGold(r,g,b){return r>100&&g>60&&(r-b)>50;}for(var y=0;y<h2;y++){for(var x=0;x<w2;x++){var i=(y*w2+x)*4;if(isGold(d2[i],d2[i+1],d2[i+2])){if(x<gMinX)gMinX=x;if(x>gMaxX)gMaxX=x;if(y<gMinY)gMinY=y;if(y>gMaxY)gMaxY=y;}}}if(gMaxX>=0){var gp=1;gMinX=Math.max(0,gMinX-gp);gMinY=Math.max(0,gMinY-gp);gMaxX=Math.min(w2-1,gMaxX+gp);gMaxY=Math.min(h2-1,gMaxY+gp);var w3=gMaxX-gMinX+1,h3=gMaxY-gMinY+1;var cv3=document.createElement('canvas');cv3.width=w3;cv3.height=h3;cv3.getContext('2d').drawImage(cv2,gMinX,gMinY,w3,h3,0,0,w3,h3);cv2=cv3;w2=w3;h2=h3;}
     document.getElementById('dl').href = cv2.toDataURL('image/png');
     status.textContent = 'Done: logo-hex.png is ' + w2 + ' x ' + h2 + ' px (hexagon bounding box, transparent outside). Click Download.';
   };
